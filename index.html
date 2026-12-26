@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психология — Интерактивті Куиз Тест (320 сұрақ)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes pulse-fast {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .animate-combo {
+            animation: pulse-fast 0.8s infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Toast хабарламалар контейнері -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Жоғарғы Навигация Панелі -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 glass-card border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Логотип -->
+            <div onclick="goHome()" class="flex items-center gap-2.5 cursor-pointer group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+                        Психология
+                    </h1>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">320 сұрақ • Интерактивті Куиз</p>
+                </div>
+            </div>
+
+            <!-- Оң жақ батырмалар: Дыбыс, Тақырып -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition active:scale-95" title="Дыбысты қосу/өшіру">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition active:scale-95" title="Түнгі / Күндізгі режим">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Негізгі Контент Аймағы -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. БАСТЫ ЭКРАН (ДАШБОРД) -->
+        <section id="view-dashboard" class="space-y-6">
+            <!-- Жалпы статистика және режим таңдау панелі -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Емтиханға дайындық платформасы
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Біліміңді сынап, 100% нәтижеге жет!</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                            Барлық 320 сұрақ 40 сұрақтан 8 бөлімге бөлінген. Әр тестте жауап нұсқалары кездейсоқ ретпен араластырылады.
+                        </p>
+                    </div>
+
+                    <!-- Режим таңдау (Жаттығу / Емтихан) -->
+                    <div class="bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-2xl flex items-center gap-1 self-start lg:self-center shrink-0">
+                        <button id="mode-practice-btn" onclick="setQuizMode('practice')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                            <i data-lucide="zap" class="w-4 h-4"></i> Жаттығу
+                        </button>
+                        <button id="mode-exam-btn" onclick="setQuizMode('exam')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                            <i data-lucide="timer" class="w-4 h-4"></i> Емтихан (30 мин)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Жалпы көрсеткіштер (4 карточка) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="layers" class="w-4 h-4 text-indigo-500"></i> Барлық сұрақтар
+                        </div>
+                        <div class="text-2xl font-extrabold">320</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i> Жалпы прогресс
+                        </div>
+                        <div id="stat-overall-progress" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-500"></i> Таңдаулылар
+                        </div>
+                        <div id="stat-bookmarks-count" class="text-2xl font-extrabold">0</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/50 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-rose-500"></i> Қателер саны
+                        </div>
+                        <div id="stat-mistakes-count" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 БӨЛІМ (40 СҰРАҚТАН) -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+                        Негізгі бөлімдер (40 сұрақтан)
+                    </h3>
+                    <button onclick="resetProgressConfirm()" class="text-xs font-medium text-slate-400 hover:text-rose-500 transition flex items-center gap-1">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Статистиканы нөлдеу
+                    </button>
+                </div>
+
+                <div id="blocks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JS арқылы 5 блок генерацияланады -->
+                </div>
+            </div>
+
+            <!-- АРНАЙЫ РЕЖИМДЕР ЖӘНЕ ҚҰРАЛДАР -->
+            <div>
+                <h3 class="text-lg font-bold flex items-center gap-2 mb-4">
+                    <i data-lucide="compass" class="w-5 h-5 text-purple-600 dark:text-purple-400"></i>
+                    Арнайы режимдер мен құралдар
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Кездейсоқ 40 сұрақ -->
+                    <div onclick="startSpecialQuiz('random40')" class="group cursor-pointer bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-3xl p-5 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:-translate-y-1 transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shuffle" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Кездейсоқ 40 сұрақ</h4>
+                        <p class="text-xs text-indigo-100 leading-relaxed mb-4">Барлық 320 сұрақтың ішінен кездейсоқ таңдалған нағыз сынақ тесті.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-white/20 px-3 py-1.5 rounded-xl">
+                            Бастау <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Қатемен жұмыс -->
+                    <div onclick="startSpecialQuiz('mistakes')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500 hover:-translate-y-1 transition-all shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                            </div>
+                            <span id="badge-mistakes" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">0 сұрақ</span>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Қатемен жұмыс</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Бұрын қателескен сұрақтарды қайта тапсырып, қателерді жойыңыз.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-400">
+                            Қайталау <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Таңдаулылар -->
+                    <div onclick="startSpecialQuiz('bookmarks')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 hover:-translate-y-1 transition-all shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="star" class="w-6 h-6"></i>
+                            </div>
+                            <span id="badge-bookmarks" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">0 сұрақ</span>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Таңдаулы сұрақтар</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Өзіңіз жұлдызшамен сақтап қойған маңызды сұрақтар жинағы.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400">
+                            Тест тапсыру <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Шпаргалка / Анықтамалық -->
+                    <div onclick="openReferenceView()" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500 hover:-translate-y-1 transition-all shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-teal-100 dark:bg-teal-950/80 text-teal-600 dark:text-teal-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="search" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">320 база</span>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Шпаргалка / Іздеу</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Сұрақтарды, жұмыс кілтін және даулы жауаптардың түсіндірмесін іздеу.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-teal-600 dark:text-teal-400">
+                            Ашу <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                    <!-- Барлық сұрақ -->
+                    <button type="button" onclick="startSpecialQuiz('all')" class="group cursor-pointer text-left bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:-translate-y-1 transition-all shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="list-checks" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">Барлық 320 сұрақ</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Барлық сұраққа бір тестте ретімен жауап беріңіз.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                            Бастау <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ТЕСТ ӨТУ ЭКРАНЫ (QUIZ VIEW) -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5">
+            <!-- Жоғарғы басқару панелі -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <button onclick="confirmExitQuiz()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Шығу
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <!-- Комбо / Streak -->
+                    <div id="streak-badge" class="hidden items-center gap-1 px-3 py-1.5 rounded-xl bg-orange-100 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 text-xs font-extrabold animate-combo">
+                        <span>🔥</span> <span id="streak-count">2</span>x Комбо!
+                    </div>
+
+                    <!-- Таймер (Емтихан режимінде) -->
+                    <div id="timer-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold font-mono">
+                        <i data-lucide="clock" class="w-4 h-4"></i> <span id="timer-display">30:00</span>
+                    </div>
+
+                    <!-- 50/50 Көмек батырмасы -->
+                    <button id="btn-5050" onclick="useFiftyFifty()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 dark:bg-purple-950/80 dark:hover:bg-purple-900 text-purple-700 dark:text-purple-300 text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed" title="2 қате нұсқаны алып тастау">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> 50/50 (<span id="count-5050">3</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Прогресс жолағы және сұрақ нөмірі -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span id="quiz-title-label">1-бөлім (1–40)</span>
+                    <span>Сұрақ: <strong id="quiz-progress-text" class="text-slate-800 dark:text-white">1 / 40</strong></span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+                </div>
+            </div>
+
+            <!-- Сұрақ карточкасы -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span id="question-original-id" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                            Базадағы №1
+                        </span>
+                        <h3 id="question-text" class="text-lg sm:text-xl font-bold leading-snug">
+                            Сұрақ мәтіні осында шығады...
+                        </h3>
+                    </div>
+
+                    <!-- Таңдаулыларға қосу батырмасы -->
+                    <button id="bookmark-btn" onclick="toggleCurrentBookmark()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-amber-950/60 text-slate-400 transition shrink-0" title="Таңдаулыларға қосу">
+                        <i id="bookmark-icon" data-lucide="star" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Жауап нұсқалары -->
+                <div id="options-container" class="space-y-3">
+                    <!-- JS арқылы нұсқалар салынады -->
+                </div>
+
+                <!-- Төменгі навигация -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                    <button id="prev-q-btn" onclick="prevQuestion()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition disabled:opacity-40">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> Алдыңғы
+                    </button>
+
+                    <button id="finish-early-btn" onclick="finishQuiz()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition">
+                        Тестті аяқтау
+                    </button>
+
+                    <button id="next-q-btn" onclick="nextQuestion()" class="flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 transition active:scale-95">
+                        <span id="next-q-text">Келесі</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сұрақтар картасы (жылдам өту) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs font-semibold text-slate-400 mb-2.5">Сұрақтар навигаторы:</p>
+                <div id="question-dots" class="flex flex-wrap gap-1.5">
+                    <!-- JS арқылы нөмірлер шығады -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. НӘТИЖЕ ЭКРАНЫ (RESULTS VIEW) -->
+        <section id="view-results" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-6">
+                <div id="result-badge-icon" class="w-20 h-20 mx-auto rounded-3xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-4xl shadow-inner">
+                    🏆
+                </div>
+
+                <div class="space-y-1">
+                    <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold">Тест аяқталды!</h2>
+                    <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Сіздің нәтижеңіз төменде көрсетілген</p>
+                </div>
+
+                <!-- Негізгі 4 көрсеткіш -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ұпай</div>
+                        <div id="res-score" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">35 / 40</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Пайыз</div>
+                        <div id="res-percent" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">88%</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Баға</div>
+                        <div id="res-grade" class="text-2xl font-extrabold text-amber-500 mt-1">B+</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Уақыт</div>
+                        <div id="res-time" class="text-2xl font-extrabold mt-1">04:12</div>
+                    </div>
+                </div>
+
+                <!-- Әрекет батырмалары -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="goHome()" class="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                        <i data-lucide="home" class="w-4 h-4"></i> Басты бетке
+                    </button>
+                    <button onclick="retryCurrentQuiz()" class="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Қайта тапсыру
+                    </button>
+                    <button id="res-mistakes-btn" onclick="startSpecialQuiz('mistakes')" class="hidden flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-500/25 transition">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i> Қатемен жұмыс
+                    </button>
+                </div>
+            </div>
+
+            <!-- Жауаптарды толық талдау -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-bold">Сұрақтарға толық шолу</h3>
+                    <div class="flex gap-2">
+                        <button onclick="filterReview('all')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800">Барлығы</button>
+                        <button onclick="filterReview('wrong')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Тек қателер</button>
+                    </div>
+                </div>
+                <div id="review-list" class="space-y-3">
+                    <!-- JS арқылы шолу тізімі шығады -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ШПАРГАЛКА / АНЫҚТАМАЛЫҚ ЭКРАНЫ -->
+        <section id="view-reference" class="hidden space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button onclick="goHome()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-extrabold">Шпаргалка — Барлық 320 сұрақ</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Сұрақ немесе жауап сөзі бойынша лезде іздеңіз</p>
+                        </div>
+                    </div>
+
+                    <!-- Бөлім бойынша сүзгі -->
+                    <select id="ref-block-filter" onchange="renderReferenceList()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border-none outline-none">
+                        <option value="all">Барлық бөлімдер (1–320)</option>
+                        <option value="1">1-бөлім (1–40)</option>
+                        <option value="2">2-бөлім (41–80)</option>
+                        <option value="3">3-бөлім (81–120)</option>
+                        <option value="4">4-бөлім (121–160)</option>
+                        <option value="5">5-бөлім (161–200)</option>
+                        <option value="6">6-бөлім (201–240)</option>
+                        <option value="7">7-бөлім (241–280)</option>
+                        <option value="8">8-бөлім (281–320)</option>
+                        <option value="noted">⚠ Ескертпесі бар сұрақтар</option>
+                    </select>
+                </div>
+
+                <!-- Іздеу өрісі -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="ref-search-input" oninput="renderReferenceList()" placeholder="Мысалы: зейін, темперамент, 135" class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+            </div>
+
+            <div id="reference-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- JS арқылы сұрақтар тізімі шығады -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Арнайы Модальды терезе (Alert/Confirm орнына) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 transform transition-all">
+            <div class="flex items-center gap-3">
+                <div id="modal-icon-box" class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="help-circle" class="w-6 h-6"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold">Растау</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Хабарлама мәтіні
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                    Болдырмау
+                </button>
+                <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                    Иә, растаймын
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="border-t border-slate-200/70 dark:border-slate-800/70 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        Психология пәні бойынша 320 тест сұрағы • Жаттығу кілті, ресми жауап кілті емес
+    </footer>
+
+    <!-- JAVASCRIPT ЛОГИКАСЫ -->
+    <script>
+        // ==========================================
+        // 1. БАРЛЫҚ 320 СҰРАҚ БАЗАСЫ (answer — бастапқы нұсқаның индексі)
+        // ==========================================
+        const RAW_QUESTIONS = [
+            {"id":1,"q":"Қай ғалымның айтуынша адам өзінің жаны білетін нәрсені есіне түсіреді:","opts":["Платон.","Аристотель.","Сократ.","Демокрит.","Шарден."],"answer":0,"noteKind":"даулы","note":"Еске түсіру ілімі Платонның «Менон» диалогында Сократтың аузымен баяндалады. Автор сұралды деп түсінсек, Платон."},
+            {"id":2,"q":"Төмендегі көрсетілген психикалық құбылыстардың қайсысы процеске жататынын көрсетіңіз:","opts":["Қиял.","Темперамент.","Қабілет.","Апатия.","Зейін."],"answer":0,"noteKind":"даулы","note":"Қиял — дербес психикалық процесс. Кей оқулықтар зейінді де танымдық процестермен бірге жіктейді. Кілтте — ең бірмәнді нұсқа."},
+            {"id":3,"q":"Психиканың кезеңдері және даму деңгейлері жайлы қарапайым жануарлардан адамға дейінгі даму болжамының авторлары кім:","opts":["Леонтьев – Фабри.","Бехтерев – Леонтьев.","Уотсон – Морган.","Уотсон – Торндайк.","Бехтерев – Сеченов."],"answer":0},
+            {"id":4,"q":"Түйсік пен қабылдаудың белгілі бір сезім мүшесіне жататындығын белгілейтін сапалық сипаты:","opts":["Модальдық.","Сезімталдық.","Апперцепция.","Прегнанттылық.","Интенсивтілік."],"answer":0},
+            {"id":5,"q":"Адамның барлық психикалық іс-әрекетінің негізі болатын психиканың көріну формасын көрсет:","opts":["Ес.","Ерік.","Түйсіну.","Қабілет.","Темперамент."],"answer":0,"noteKind":"даулы","note":"Ес тәжірибені сақтап, басқа психикалық әрекеттерді қамтамасыз етеді. «Барлық әрекеттің негізі» деген тым жалпылама сипаттама бір ұғымды дәл анықтамайды."},
+            {"id":6,"q":"Қоршаған ортаны танудағы жанама және жалпылау процесін көрсететін вариантты таңдап алыңыз:","opts":["Ойлау.","Қабылдау.","Ес.","Түйсіну.","Қиял."],"answer":0},
+            {"id":7,"q":"Көркем әдебиетті оқығанда қатысатын қиял түрін көрсетіңіз:","opts":["Қайта жасау.","Ырықсыз.","Ырықты.","Шығармашылық.","Арман."],"answer":0},
+            {"id":8,"q":"Төменде берілген варианттардың ішінен ойлаудың бір жағдайда нәрселердің, құбылыстардың және олардың қасиеттерін нақтылайтын немесе жоққа шығаратын түрін табыңыз:","opts":["Ұғым.","Пікір.","Ой қорытындысы.","Индукция.","Дедукция."],"answer":1},
+            {"id":9,"q":"Жүйке жүйесі типтерінің қай сангвиник темпераментін анықтайды:","opts":["Күшті, ұстамды, шапшаң.","Күшті, ұстамсыз, шапшаң.","Күшті, ұстамды, инертті.","Әлсіз тип.","Әлсіз, ұстамды, инертті."],"answer":0},
+            {"id":10,"q":"И.П. Павлов жүйке жүйесінің бел белгісін жүйке жүйесінің басқа айырмашылықтарын басуға қабілетті және мәнді анықтамасы деп санады:","opts":["Әлсіздік.","Шапшаң.","Инерттілік.","Күш.","Ұстамды."],"answer":3,"noteKind":"даулы","note":"Сұрақ мәтіні бұзылған. Павлов жіктеуінде күш — жүйке жүйесінің негізгі қасиеттерінің бірі. Берілгендер ішінен осысы ең жақын."},
+            {"id":11,"q":"Адам іс-әрекетінің қай түрінің арқасында заттар мен құбылыстарды қабылдауда толық бейне қалыптасады:","opts":["Перцептивті.","Мнемикалық.","Ойлау.","Имажитивті.","Еңбек."],"answer":0},
+            {"id":12,"q":"Қай ғалым жанның мәні туралы көзқарасын дамыта келе мынаны айтқан: “Жан – қозғаушы күш, ол материалды атомнан құралады және тән өлгенде ол да өледі”:","opts":["Платон.","Демокрит.","Аристотель.","Дарвин.","Сеченов."],"answer":1},
+            {"id":13,"q":"Тірі организмдердің ортаның биологиялық бейтарап қасиеттеріне реакция беру қабілетін атаңыз:","opts":["Сезімталдық.","Бейімделуші іс-әрекет.","Тітіркендіргіш.","Инстинкт.","Дағды."],"answer":0},
+            {"id":14,"q":"Қай таным процесінің сапалық сипаты модальдық болып табылады:","opts":["Түйсіну – қабылдау.","Түйсіну – ес.","Ес – ойлау.","Ойлау – қиял.","Қабылдау – ес."],"answer":0},
+            {"id":15,"q":"Адам белсенділігінің ерекше психикалық формасының және кез-келген іс-әрекеттің болу жағдайын көрсететін вариантты белгілеңіз:","opts":["Зейін.","Эмоция.","Психика.","Сана.","Ес."],"answer":0},
+            {"id":16,"q":"Әлемді танудағы сезгішіктің формасын қай таным процесі анықтайды:","opts":["Түйсіну – қабылдау.","Қабылдау – қиял.","Эмоция – қиял.","Қиял – ойлау.","Эмоция – ес."],"answer":0},
+            {"id":17,"q":"Экспериментальды психологияның бірінші лабораториясын кім және қашан ашты:","opts":["1879-Вундт.","1891-Торндайк ","1913-Уотсон.","1920-Хантер.","1907-Лешли."],"answer":0},
+            {"id":18,"q":"Зерттеушілермен тікелей қатынаста болу мүмкіндігімен бірге, зерттеуді өткізудің мақсатын оның барысы бойында сақтап, алған жауаптарға сәйкес сұрақтар түрін өзгертуге болатын ерекшеліктер қандай ғылыми әдіске тән:","opts":["Әңгіме.","Жабық анкета.","Ашық анкета ","Интервью.","Тестер."],"answer":0,"noteKind":"даулы","note":"Икемді сұрақтар әңгімеге тән, бірақ құрылымдалмаған интервьюге де тән болуы мүмкін."},
+            {"id":19,"q":"“Зейіннің объектіге ұзақ уақыт тұрақтай алуы”, - бұл:","opts":["Тұрақтылық.","Концентрация.","Көлем.","Ауысуы.","Білінуі."],"answer":0},
+            {"id":20,"q":"Ойлау түрлері:","opts":["Көрнекі-әрекеттік, көрнекі-бейнелік, сөз-логикалық.","Талдау, жинақтау, салыстыру.","Ырықты, ырықсыз.","Ырықты, ырықсыз, үйреншікті.","Салыстыру, жалпылау, нақтылау."],"answer":0},
+            {"id":21,"q":"Эмоция (сезім) қандай қызметті орындайды:","opts":["Сигналды.","Тежеуші.","Амбивалентті.","Стеникалық.","Астеникалық."],"answer":0},
+            {"id":22,"q":"Белгілі бір қойылған мақсаттар мен міндеттерге қатынасын білдіретін, оны жүзеге асыруға бағытталған іс-әрекетке дайындығын көрсететін жеке бас позициясы, бұл:","opts":["Бағдар.","Белсенділік.","Дағды.","Сенім.","Қызығушылық."],"answer":0},
+            {"id":23,"q":"Сыртқы және ішкі әсерлерге ырықсыздық реакциясының дәрежесі сипаттамасы қандай темперамент қасиетіне тән:","opts":["Реактивтілік.","Белсенділік.","Суықтық.","Сензитивтік.","Реакция темпі."],"answer":0},
+            {"id":24,"q":"Жетекші іс-әрекет түріне берілген анықтама:","opts":["Адамның дамуын тиімді жүзеге асыраттын процестегі іс-әрекет.","Адамның еңбек іс-әрекеті.","Адамның көп уақытын алатын іс-әрекет.","Барлық іс-әрекет түрлерінің жиынтығы.","Оқу іс-әрекеті."],"answer":0,"noteKind":"жуық","note":"Жетекші іс-әрекет жас кезеңіндегі негізгі психикалық өзгерістерді анықтайды. Берілген нұсқада бұл белгі толық ашылмаған."},
+            {"id":25,"q":"Қарым-қатынас функциясы:","opts":["Тиімді-коммуникативті.","Интерактивті-коммуникативті.","Абстракті-коммуникативті.","Байланыстырушы-коммуникативті.","Реттеуші-коммуникативті."],"answer":4,"noteKind":"даулы","note":"Б. Ф. Ломов жіктеуіндегі атау — реттеуші-коммуникативтік. Сұрақта жіктеу авторы да, нақты қызмет те көрсетілмеген."},
+            {"id":26,"q":"Апперцепция, бұл:","opts":["Жеке бас қабылдауының өткен қабылдау тәжірибесіне тәуелдігі.","Затты қабылдап жатқан фоннан тәуелділік.","Перцептивті жүйенің қабылдау қателерін компенсациялап, осының арқасында заттарды тұрақты етіп қабылдау қабілеті.","Заттарды бір топқа біріктіру қабілеті.","Болжамды жылжыту және тексеру."],"answer":0},
+            {"id":27,"q":"Адамның актуалды қызметін қамтамасыз ететін ес түрі:","opts":[" Оперативті."," Ырықты."," Ырықсыз."," Қимыл-қозғалыс."," Образды."],"answer":0},
+            {"id":28,"q":"Қиял түрлері:","opts":["Қайта жаңғырту, шығармашылық.","Қысқа мерзімді, ұзақ мерзімді.","Сіздік-логикалық.","Көрнекі-әрекеттік, көрнекі-образды, ұғымдылық.","Көру, есту, қимыл-қозғалыс."],"answer":0},
+            {"id":29,"q":"“Жеке басты әлеуметтендіру теориясын” салушы:","opts":["Дюргейм.","Кречмер.","Фреид.","Бюлер.","Холл."],"answer":0,"noteKind":"даулы","note":"Дюркгейм әлеуметтенуді қоғам мен тәрбиемен байланыстыра зерттеген. Бір ғана «теорияны салушы» деп көрсету тым жалпылама."},
+            {"id":30,"q":"Зейін түрлерін көрсетіңіз:","opts":["Ырықты, ырықсыз,  үйреншікті","Ырықты, ырықсыз.","Көрнекі-әрекеттік, көрнекі-образды, ұғымдылық.","Тікелей, жанама.","Қысқа мерзімді, ұзақ мерзімді, оперативті."],"answer":0},
+            {"id":31,"q":"Жекеленген ақыл-ой ерекшелігіне жатады:","opts":["Икемділігі, өзіндік, жылдамдығы ","Көлемі, нақтылау, жылдамдығы.","Көлемі, ұзақтылығы, дайындығы.","Өзіндік, дайындығы, нақтылығы.","Икемділігі, ұзақтығы, көлемі."],"answer":0},
+            {"id":32,"q":"Сензитивтілік-бұл:","opts":["Ішкі және сыртқы тітіркендіргіштерге бейімделу деңгейі ","Адамның қандай да бір психикалық реакциясының тууына ішкі әрекеттенудің аздаған күші қажет.","Ішкі және сыртқы әрекетіндегі ырықсыз реакциясының деңгейі.","Алдына қойған өзінің іс-әрекетіне көнігу деңгейі.","Ішкі әрекеттенуді меңгеру деңгейі."],"answer":1,"noteKind":"жуық","note":"Сензитивтілік — психикалық жауап туғызатын әсер күшінің төменгі шегімен байланысты сезгіштік. Таңдалған нұсқаның тұжырымы дәл емес."},
+            {"id":33,"q":"Жеке бастың еріктік қасиеттеріне жатады:","opts":["Белсенділік, ұйымдастырушылық, дербестік.","Константтылығы, таңдамалылығы, жалпылай алу.","Экстраверті, интраверті.","Салқындық, мәнерлі, сензитивтілігі.","Реактивті, активті."],"answer":0},
+            {"id":34,"q":"Қысқа мерзімді түрде есте сақтаудың тұтастығын сипаттайтын психикалық құбылыстың формасы, бұл:","opts":["Психикалық процесс.","Психикалық қасиет.","Психикалық көңіл-күй.","Психикалық акт.","Психологиялық фон."],"answer":2,"noteKind":"даулы","note":"Қысқа мерзімді ес пен психикалық күйді ажырату керек. Сұрақтың бұзылған мәтінінде күйге ең жақын нұсқа — «Психикалық көңіл-күй»."},
+            {"id":35,"q":"Алғашқы рет адамзаттың жан құпиясын танып білуге ұмтылу:","opts":[" Б.э дейінгі 1-мың жылдықтың ортасы.","1-мың жылдықтың аяғы."," Б.э дейінгі 2 және 1 мың жылдық.","Алғашқы 1-мың жылдықта."," Алғашқы 2-мың жылдықта."],"answer":0,"noteKind":"даулы","note":"«Алғашқы талпынысты» дәл белгілеу мүмкін емес. Оқу курсындағы антикалық философия кезеңіне сәйкес жуық нұсқа алынды."},
+            {"id":36,"q":"Қалыптасқан дағдының, яғни бір дағдыға жағымсыз әсердің болуы-бұл:","opts":["Интерференция.","Көшіру.","Әдет.","Бейімділік.","Рецепция."],"answer":0},
+            {"id":37,"q":"Түйсік-бұл:","opts":["Бұл, заттың және құбылыстың жекеленген қасиеттерін бейнелеу процесі.","Қоршаған ортаны танып білудегі адамзаттық қатынасты айқындайтын ерекше психикалық күй.","Бұл сыртқы әрекетті елемейтін қабілеттілік.","Бұл, адамның ішкі көңіл-күйінің өзгеруін көрсететін организм реакциясы.","Бұл, заттың және құбылыстың тұтастай бейнеленген процесі."],"answer":0},
+            {"id":38,"q":"Елестету сипатына сәйкес келмейтін вариантты көрсет:","opts":["Константтылығы.","Фрагменттілік.","Жалпылау.","Тұрақсыз.","Панорамалық."],"answer":0},
+            {"id":39,"q":"Ақыл-ой іс-әрекетінің жемісі, жалпы белгілердің бейнелеу формасы және шынайы құбылыстың сапасы болып табылады:","opts":["Түсінік.","Ой қорытындысы.","Операция.","Жалпылау.","Индукция."],"answer":0},
+            {"id":40,"q":"Адам, қоғамдық қатынастың субъектісі және саналы іс-әрекет ретінде көрінуі болып табылады:","opts":["Жеке бас.","Индивид.","Даралық.","Қоғамдық қайраткер.","Субъектінің іс-әрекеті."],"answer":0},
+            {"id":41,"q":"Жеке бастың мінез-құлқындағы әрекеттенуді таңдап алу негізінде, танып білу себебі болып табылады:","opts":["Мотив.","Мақсат.","Жеке бас.","Қоғамдық қайраткер.","Субъектінің іс-әрекеті."],"answer":0},
+            {"id":42,"q":"Бұрыннан қаланған біліммен, жаңа материалды бекітудің қорытындысын көрсететін ес процесі:","opts":["Есте ұстау.","Есте сақтау.","Ұмыту.","Тану.","Қайта жаңғырту."],"answer":0,"noteKind":"даулы","note":"«Есте ұстау» мен «есте сақтау» оқулықтарда кейде мәндес қолданылады. Сұрақ бекіту үдерісі мен оның нәтижесін нақты ажыратпайды."},
+            {"id":43,"q":"Жеке бастың айналадағы адамдарға, затқа, жағдайға бағыты:","opts":["Экстраверті.","Сензитивтілігі.","Реактивтілігі.","Активтілігі.","Мәнерлі."],"answer":0},
+            {"id":44,"q":"Флегматик-:","opts":["Күшті, тепе-тең, инертті.","Күшті, тепе-тең, шапшаң.","Күшті, тепе-тең емес, жеңілтек.","Әлсіз, тепе-тең емес, шапшаң.","Әлсіз."],"answer":0},
+            {"id":45,"q":"Тері үстіндегі дірілді ауамен өзара әрекетінің тууына қозғаушы немесе терінің дірілдеуін білдіретін түйсік:","opts":["Вибрациялық.","Статикалық.","Кинестезиялық.","Температуралық.","Иіс."],"answer":0},
+            {"id":46,"q":"Онтогенездегі психологиялық дамудың заңдылықтары мен динамикасын зерттейтін психологияның саласы:","opts":["Жас ерекшелік психологиясы.","Еңбек психологиясы.","Әлеуметтік.","Салыстырмалы.","Арнайы."],"answer":0},
+            {"id":47,"q":"Эксперименттің қандай түрі жасанды жағдайларда, аппаратураны қолданудың арқасында өтеді. Зерттелушінің әрекеті инструкция арқылы анықталады:","opts":["Лабораториялық.","Табиғи.","Бақылау.","Қалыптастырушы.","Белгілеу."],"answer":0},
+            {"id":48,"q":"Жоғарғы психикалық функцияның дамуының мәдени-тарихи теориясының авторы кім:","opts":["Выготский Л. С.","Лурия А. Р.","Леонтьев А. Н.","Рубинштейн С. Л.","Гальперин П. Я."],"answer":0},
+            {"id":49,"q":"Зейін сөз арасында біруақытты бірнеше объектілерді қамти алу мүмкіндігімен сипатталатын зейін қасиеті:","opts":["Бөліну.","Шоғырлану.","Көлем.","Тұрақтылық.","Ауысу."],"answer":2},
+            {"id":50,"q":"Көзге көріне бермейтін түйсік айырмашылықтарын  тудыратын екі қоздырғыштар арасындағы немесе бір қоздырғыштың екі күйінің арасындағы минималды айырмашылық:","opts":["Дифференциалды табалдырық.","Абсолютті жоғарғы табалдырық.","Абсолютті төменгі табалдырық.","Адаптация (бейімделу).","Сенсибилизация."],"answer":0},
+            {"id":51,"q":"Бір объектіні басқаларынан бөліп көрсетуі басым болатын, қабылдау ерекшеліктері:","opts":["Таңдаулық. ","Заттық.","Құрылымдық.","Константтылық.","Тұтастық."],"answer":0},
+            {"id":52,"q":"Қабілеттердің табиғи алғы шарттары-бұл:","opts":["Нышан.","Талант.","Дарындылық.","Даралық.","Шығармашылық."],"answer":0},
+            {"id":53,"q":"Адамның және жануарлардың ашық субъективті өңмен көрсететін ішкі және сыртқы тітіркендіргіштер әсеріне реакциясы:","opts":["Эмоция.","Сезім.","Көңіл-күй.","Құмарлық.","Аффект."],"answer":0},
+            {"id":54,"q":"Бейнелеу-бұл:","opts":["Объектінің басқа объектінің қатынастарын құрылымдық сипаттарын, белгілерін адекваттылықтың әртүрлі деңгейінде қайта жаңғырту қабілеттерін білдіретін материяның жалпы қасиеттері.","Бір адамның басқа адамдағы идеалды көрінісі.","Субъектінің әлеммен өмірлік қатынасы.","Рецепторларға тікелей әсер ету негізінде пайда болатын объективті әлем заттарының қасиеттерін сезу.","Жағдайдың белсенді бағытталуына оның зерттелуі мен тәртіп жоспарына бағытталған субъект әрекетінің жиынтығы."],"answer":0},
+            {"id":55,"q":"Сезім органдарына не жатады:","opts":["Субъектіні қоршаған орта (экстерорецепция)  мен оның организмінің (интерорецепция) өзгеруі туралы ақпаратты белгі ретінде тарататын анатомиялық-физиологиялық құрылым.","Стимулдың жаңашылығына адамның және жануарлардың күрделі реакциясы.","Нервтік байланыс жағдайларының жетілу жолдары.","Айналадағы ақиқат дүниені танып білу объектісі негізінде, субъектінің тұтастай қасиеттері.","Субъектінің, басқадай адамдардың қоршаған дүниені және жағдайлардың уақытша тізбегіндегі арақашықтық әлемнің субъективті картинасы және фрагменті."],"answer":0},
+            {"id":56,"q":"Индивидтің психологиялық процестерінің динамикалық ерекшеліктерінің, жылдамдығының, ритмінің сипаттамасы:","opts":["Темперамент.","Мінез.","Даралық.","Жеке тұлға.","Қабілет."],"answer":0},
+            {"id":57,"q":"Жүйке орталықтарының іс-әрекетін кешеуілдеуге әкелетін қозумен тығыз байланысты процесс:","opts":["Тежелу.","Белсенділік","Доминанта.","Рефлекторлық доға.","Транс."],"answer":0},
+            {"id":58,"q":"Білім мен дағдылардың жиынтығын қамтамасыз ететін субъектінің игерген әрекеті орындау тәсілі:","opts":["Іскерлік.","Дағды.","Қозғалыс.","Операция.","Белсенділік."],"answer":0},
+            {"id":59,"q":"Объектіні бұрынғы тәжірибе бойынша қабылдау:","opts":["Тану.","Еске түсіру.","Есте қалдыру.","Қайта жаңғырту.","Инсайт."],"answer":0},
+            {"id":60,"q":"Психикалық қалып:","opts":["Зейін, эмоция.","Ес, ойлау, қабылдау.","Темперамент, мінез, қабылдау.","Эйфория, аффект, ес, қиял.","Бағдар, комфорттылық, сөйлеу."],"answer":0,"noteKind":"жуық","note":"Тек психикалық күйлерден тұратын қатар жоқ. Таңдалған қатарда эмоция бар, бірақ зейін әмбебап түрде күй деп жіктелмейді."},
+            {"id":61,"q":"Жатырдағы индивидтің жеке белгілері:","opts":["Тума қасиет.","Тұқымқуалаушылық.","Жеке бастық сапалар.","Шартты рефлекс.","Шартсыз рефлекс."],"answer":0},
+            {"id":62,"q":"Қоғамдық тәжірибені қайта құрып, игеруге бағытталған шартты ситуациядағы іс-әрекет түрі:","opts":["Ойын.","Еңбек.","Оқу.","Оқыту.","Тәрбие."],"answer":0},
+            {"id":63,"q":"Сангвиник-:","opts":["Күшті, тепе-тең, шапшаң.","Күшті, тепе-тең емес, шапшаң.","Әлсіз, тепе-тең, инертті.","Әлсіз, тепе-тең емес, жеңілтек немесе инертті.","Әлсіз."],"answer":0},
+            {"id":64,"q":"Қарым-қатынас ақпаратпен алмасу ретінде, қарым-қатынастың қандай жағы туралы айтылады:","opts":["Коммуникативтік.","Перцептік.","Жобалау.","Интерактивтік.","Вербальды емес."],"answer":0},
+            {"id":65,"q":"Интерпретациялық әдістердің тобына қандай әдістер кіреді:","opts":["Құрылымдық, генетикалық.","Салыстыру комплексті.","Лонгитюд, салыстыру.","Сандық, сапалық талдау.","Бақылау, эксперимент."],"answer":0},
+            {"id":66,"q":"Жеке заттар мен түсініктердің арасындағы ұқсастық пен және айырмашылықтарды бекіту негізінде жасалынатын ой операциясы:","opts":["Салыстыру.","Анализ.","Синтез.","Жалпылау.","Нақтылау."],"answer":0},
+            {"id":67,"q":"Адамдар үшін белгілі бір маңызы мен мәні бар дыбыстар үйлесімділігі арқылы берілетін шартты белгілер жүйесі:","opts":["Тіл.","Сөйлеу.","Өлең.","Тақырып.","Буындар."],"answer":0},
+            {"id":68,"q":"Шындықтағы бар бейнеге ұқсас бейнені құру қиялдың қандай тәсілі:","opts":["Аналогия.","Акцентирлік.","Аралас.","Агглютинация.","Гипербола."],"answer":0},
+            {"id":69,"q":"Қарым-қатынастың үш жағын анықтаңыз:","opts":["Коммуникативтік, интерактивтік, перцептік.","Коммуникативтік, интерактивтік, жобалау.","Интерактивтік, перцептік, жобалау.","Вербальды, вербальды емес, жобалау.","Коммуникативтік, перцептік, жобалау."],"answer":0},
+            {"id":70,"q":"Басқа адамдармен қарым-қатынаста байланыс орнату үшін белгілі бір мәлімет ойлар берілетін сөйлеу функциясы:","opts":["Коммуникативтік.","Атау.","Ақпараттық.","Танымдық.","Экспрессивті."],"answer":0},
+            {"id":71,"q":"Ойлау операциялары:","opts":["Жіктеу, абстракциялық.","Көлем, бөліну.","Фрустрация, стресс.","Көрнекі-әрекеттік, көрнекі-бейнелік.","Түсінік, пікір."],"answer":0},
+            {"id":72,"q":"Адамның мінез-құлқымен іс-әрекетінде бейнеленетін тұрақты эмоциялық күй:","opts":["Көңіл.","Стресс.","Құмарлық.","Аффекті.","Фрустрация."],"answer":0},
+            {"id":73,"q":"Адамда бар білімдер негізінде заттар мен құбылыстардың жаңа бейнесін жасайтын психикалық процесс:","opts":["Қиял.","Түйсік.","Ерік.","Ес.","Ойлау."],"answer":0},
+            {"id":74,"q":"Операцияны орындауға қажетті белгілі уақытқа ақпаратты есте сақтай алу:","opts":["Оперативті ес.","Қысқа уақытты ес.","Ұзақ уақытты ес.","Механикалық ес.","Мағыналық ес."],"answer":0},
+            {"id":75,"q":"Сөйлеудің қандай түрі үшін: коммуникативті, реактивті, ырықсыз, экспрессивті – эмоционалды құралдар басты роль атқарады:","opts":["Диалогты.","Монологты.","Жазбаша.","Ауызша.","Жасырын."],"answer":0},
+            {"id":76,"q":"Қажеттіліктер анықтамасын көрсетіңіз:","opts":["Психологиялық жас.","Жас дағдарысы.","Онтогенез.","Филогенез.","Психологиялық жетістік."],"answer":0,"noteKind":"жуық","note":"Дәл жауап жоқ: қажеттілік — бір нәрсеге мұқтаждық. Берілген бес нұсқа да жас ерекшелігіне не дамуға қатысты. Бірінші нұсқа тек шартты түрде қойылды."},
+            {"id":77,"q":"Холерик -:","opts":["Күшті, тұрақсыз, қозғалмалы.","Әлсіз, тұрақты, инертті.","Күшті, тұрақты, қозғалмалы.","Әлсіз, тұақсыз, қозғалмалы немесе инертті.","Әлсіз."],"answer":0},
+            {"id":78,"q":"Топтың жеке құрамы – бұл:","opts":["Композиция.","Өлшем.","Үйлесімділік.","Мазмұн.","Қасиет."],"answer":0},
+            {"id":79,"q":"Бірнеше пікір негізінде қорытынды жасалатын ойлау түрі:","opts":["Анализ.","Қорытынды.","Шешім.","Ой қорытындысы.","Ойша бөлу."],"answer":3},
+            {"id":80,"q":"Зейіннің физиологиялық негізі – бұл:","opts":["Доминанта.","Ассоциация.","Ухтомский ілімі.","Уақытша нервтік байланыстар.","Сигнал жүйесі."],"answer":0},
+            {"id":81,"q":"Жалпыдан жекеге бағытталған логикалық қорытынды:","opts":["Дедукция.","Аналогия.","Салыстыру.","Индукция.","Ой қорытындысы."],"answer":0},
+            {"id":82,"q":"Шындықта өздігінен өмір сүре алмайтын құбылыстың бір жағын немесе аспектісін бөліп алуға бағытталған негізгі ой операциясы:","opts":["Абстракция.","Анализ.","Салыстыру.","Жалпылау.","Жіктелу."],"answer":0},
+            {"id":83,"q":"Эмоциялық жағдайдың әлсіз көрінетін кішкентай қысымды және ұзаққа созылмайтын іс-әрекетте мінез-құлықтағы шынайы көрініс:","opts":["Көңіл-күй.","Құмарлық.","Стресс.","Аффект.","Эмоция."],"answer":0,"noteKind":"даулы","note":"Көңіл күй әдетте әлсіздеу әрі салыстырмалы ұзақ болады. Сұрақтағы «ұзаққа созылмайтын» сөзі бұған сәйкес келмейді."},
+            {"id":84,"q":"Кіші топ құрамына кірмейтін адамдардың тобы:","opts":["Лабораторлы.","Ресми.","Шартты.","Референтті.","Формальды."],"answer":2,"noteKind":"даулы","note":"Шартты топ тікелей араласпайтын адамдарды ортақ белгімен біріктіреді. «Кіші топқа кірмейді» деген сипаттама өздігінен жеткіліксіз."},
+            {"id":85,"q":"Қарым-қатынас құралы:","opts":["Тіл.","Сөйлеу.","Эмоция.","Сөз.","Пікір "],"answer":0},
+            {"id":86,"q":"Қазіргі сәттегі орталықтағы реакция деңгейін алдын-ала анықтайтын қозу орталығы:","opts":["Доминанта.","Тітіркендіргіш.","Рецептор.","Тасымалдаушы жол.","Анализатор."],"answer":0},
+            {"id":87,"q":"Ырықты зейін негізінде пайда болатын, объектінің, адам үшін құндылығы, мәнділігі, қызықтығына негізделген зейін түрі:","opts":["Үйреншікті.","Ырықтыға дейін.","Ырықсыз.","Қалған зейін.","Ырықты."],"answer":0},
+            {"id":88,"q":"Басқа адамдармен қарым-қатынаста белгілі бір мәлімет, ойды беруде, байланыс жасауда көрінетін сөйлеу функциясы:","opts":["Экспрессивтік.","Коммуникативтік.","Атау.","Ақпараттық.","Танымдық."],"answer":1},
+            {"id":89,"q":"Зейінді ұзақ уақыт бойы белгілі бір затқа немесе іс-әрекетке шоғырландыра алмаудағы адам қабілетсіздігі:","opts":["Алаң болушылық.","Бөлінуі.","Көлемі.","Шоғырлануы.","Тұрақтылығы."],"answer":0},
+            {"id":90,"q":"Ойдың жекеден жалпыға қарай бағытталған  логикалық  қорытындысы:","opts":["Индукция.","Салыстыру.","Дедукция.","Аналогия.","Ой қорытындысы."],"answer":0},
+            {"id":91,"q":"Адамның ішкі құбылыстарын мобилизациялайтын және мақсатқа жетуге әрекет  жасауға қосымша мотивтерді құратын эмоциялық қалыптың формасы:","opts":["Стеникалық эмоция.","Мотивтер күресі.","Шешім қабылдау.","Апатия.","Инсаит."],"answer":0},
+            {"id":92,"q":"Талант, бұл:","opts":["Қабілеттердің жағымды үйлесімділігі","Психика дамуының жоғары деңгейі.","Жақсы дамыған психикалық процестер.","Білім, іскерлік, дағдылар жиынтығы.","Негізгі спецификалық мінез бітістері."],"answer":0,"noteKind":"жуық","note":"Талант — қабілеттердің жай үйлесімі емес, елеулі жетістікке жеткізетін жоғары дамыған үйлесімі."},
+            {"id":93,"q":"Өзінің мінез-құлқына бақылау жасау және қадағалай алу қабілеті:","opts":["Өзін-өзі меңгеру.","Іскерлік.","Тәртіптілік.","Ұйымдасқандық.","Принципшілдік."],"answer":0},
+            {"id":94,"q":"Психиканың сенсорлық даму стадиясына талдау жасаңыз:","opts":["Сыртқы ортаның жеке қасиеттерін бейнелеу қабілеті.","Заттармен құбылыстар тұтастығын бейнелеу.","Тірі организмдердің өзінің күйіне сыртқы әсердің негізінде өзгеруі қасиеті.","Қабілеттілігі.","Бейнелеудің төменгі деңгейі."],"answer":0},
+            {"id":95,"q":"Эмоциялық сфераның ең жарық, ең күрделі көріністері:","opts":["Сезімдер.","Көңіл-күй.","Апатия.","Эмоция.","Құмарлық."],"answer":0},
+            {"id":96,"q":"Қиялдың өзіндік жаңа бейнелер жасаумен байланысты, кейін белгілі бір іс-әрекетте қолданатын түрі:","opts":["Шығармашылық.","Қайта-жасау.","Арман.","Белсенді.","Пассивті."],"answer":0},
+            {"id":97,"q":"Ұйымдасқан топтың дамуының жоғарғы формасы былай сипатталады: мақсат бірлігі, ұжымдық өзара қарым-қатынас артықшылығы, тікелей біріккен іс-әрекет, жеке бастың жан-жақты үйлесімді дамуы үшін жасалған жағдай, ынтымақтастық:","opts":["Ұжым.","Үлкен топ.","Кіші топ.","Достар ортасы.","Жанұя."],"answer":0},
+            {"id":98,"q":"Дағдының анықтамасы:","opts":["Өзгерген жағдайға бейімделуді қамтамасыз ететін мінез-құлықтың жасанды формасы.","Жануарлар мінез-құлқының туа біткен формасы.","Жануарлардың қоршаған орта әсеріне бағдарлау қасиеті.","Заттармен құбылыстар арасындағы байланысты бейнелейтін мінез-құлық формасы.","Мінез-құлықтың шартсыз формаларына негізделген мінез құлық формасы."],"answer":0,"noteKind":"жуық","note":"Дағды — жаттығу арқылы автоматтанған әрекет. Берілген жауап оның жүре қалыптасуын ғана шамамен білдіреді."},
+            {"id":99,"q":"Тірі табиғаттың жоғары даму деңгейінде пайда болған адамзаттық текті көрсететін, тектік ұғым:","opts":["Адам.","Индивид.","Жеке бас.","Даралық.","Приматы."],"answer":0},
+            {"id":100,"q":"Мнемикалық процесс деп мынаны айтады:","opts":["Ес.","Ойлау.","Зейін.","Дыбыс.","Ерік."],"answer":0},
+            {"id":101,"q":"Естің физиологиялық механизмінің негізіне жатады:","opts":["Ассоциативтік теория.","Үлкен жарты шар қызметі.","Рефлекторлық әрекет.","Доминанта туралы оқу.","Қозу аймақтары туралы оқу."],"answer":1,"noteKind":"жуық","note":"Классикалық физиологиялық түсінік бойынша уақытша жүйке байланыстары түзіліп, сақталып, қайта жанданады. Бұл нұсқаларда жоқ; үлкен ми сыңарларының қызметі — тым жалпы, бірақ физиологияға ең жақын нұсқа."},
+            {"id":102,"q":"Нерв жүйесінің құрылымы тітіркендіргіш әсерінен, ізін қалдыруы және оларды сақтаудан көрінеді:","opts":["Пластикалық.","Реакция.","Қозу.","Салқындық.","Конформды."],"answer":0},
+            {"id":103,"q":"Реаминисценция бұл:","opts":["Бұрын ұмытылғанды, еріксіз еске түсіру.","Уақытша ұмыту.","Қайта қабылдау арқылы, материалды меңгеру.","Өтілген материал, қабылданбайды және танылмайды.","Амнезия ықпалы."],"answer":0,"noteKind":"жуық","note":"Реминисценция — материалды уақыт өткен соң жақсырақ қайта жаңғырту. Еріксіз еске түсіру деген анықтама оны толық сипаттамайды."},
+            {"id":104,"q":"Жүйке жүйесінің қатты тітіркендіргіштерге төтеп беруге қабілеттілігі, нерв клеткаларының іскерлігімен, төзімділігімен сипаттағанда:","opts":["Күші.","Тепе-теңдік.","Лабильді.","Динамикалық.","Қозғалғыштық."],"answer":0},
+            {"id":105,"q":"Адам қажеттілігінің қанағаттануы немесе қанағаттанбауымен байланысты адамның қоршаған ортамен өзара әрекеттесуі нәтижесінде пайда болған субъективті қалыпты бастан кешіру:","opts":["Эмоционалды құбылыс.","Көңіл- күй.","Темперамент.","Мінез.","Стресс."],"answer":0},
+            {"id":106,"q":"Эмоцияның функциясын анықтаңыздар:","opts":["Сигналдық реттеу.","Реттеу белсендендіру.","Танымдық дамыту.","Сигналдық тежелу.","Тежелу белсендендіру."],"answer":0},
+            {"id":107,"q":"Эмоциялық құбылыстың ерекше қарапайым және ежелгі көріну жағдайы:","opts":["Көңіл күй.","Апатия.","Эмоция.","Сезім.","Құмарлық."],"answer":2,"noteKind":"жуық","note":"Ең қарапайым көрініс ретінде түйсіктің эмоциялық реңкі айтылады. Ол берілмеген; «Эмоция» — ең жақын жалпы атау."},
+            {"id":108,"q":"Психологияның ғылым ретіндегі анықтамасы:","opts":["Жан туралы ғылым.","Адам әрекеті туралы ғылым.","Адам мен жануарлардың психикасы туралы ғылым.","Адамның ерекше күйлері туралы ғылым.","Организмнің рефлекторлық іс-әрекеті туралы ғылым."],"answer":2},
+            {"id":109,"q":"Сезімнің амбиваленттері бұл:","opts":["Қарама-қайшылықты сезіну.","Әсерге байланысты қозудың болуы.","Әсерге байланысты қозудың болмауы.","Ұнамды сезімдер.","Ұнамсыз сезімдер."],"answer":0},
+            {"id":110,"q":"Объектінің тұтас құрылымын элементтерге ойша бөлетін ой операциясы:","opts":["Анализ.","Салыстыру.","Жалпылау.","Абстракция.","Жіктеу."],"answer":0},
+            {"id":111,"q":"Ойдың жекеден жекеге қарай бағытталған логикалық қорытындысы:","opts":["Аналогия.","Салыстыру.","Дедукция.","Индукция.","Ой қорытындысы."],"answer":0},
+            {"id":112,"q":"Қабылданған нәрсенің анықталған топта құралдар класында, оларды сөз арқылы жалпылау:","opts":["Ойлампаздығы ","Константтылығы.","Құрылымдығы.","Тұтастығы.","Құрамдығы."],"answer":0,"noteKind":"жуық","note":"Сөзбен жалпылап, қабылданғанды белгілі бір топқа жатқызу — қабылдаудың мағыналылығы. Дәл атау жоқ; «Ойлампаздығы» мағыналық жағынан ең жақын."},
+            {"id":113,"q":"Кіші топтың құрамына кірмейтін адамдардың  біріккен тобы:","opts":["Шартты.","Реалды.","Референтті.","Формалды.","Лабораториялық."],"answer":0,"noteKind":"даулы","note":"Шартты топ белгі бойынша құрылады. «Кіші топтың құрамына кірмеу» шартты топтың анықтамасы емес."},
+            {"id":114,"q":"Адамның өзіне қажетті жаєдайдағы объектілері құрайтын оның белсенді әрекетінің қайнар көзі бұл:","opts":["Қажеттілік.","Мотивтер.","Мақсат.","Міндет.","Әсер."],"answer":0},
+            {"id":115,"q":"Әрекет – бұл:","opts":["Адамның тарихи тұрмысының- қоғамдық спецификалық формасы негізінде -әлеуметтік шынайылық және табиғи тұрғыда мақсатқа бағытталған құрылым.","Іс-әрекеттің тілегінен туған бейне және оның идеалды елесі.","Бұл іс-әрекеттің аяқталған және оның процесінде нақты, қарапайым, меңгерілген мақсат.","Сыртқы құралдардың әсер ету процесімен оның ішкі ақыл-ой әрекетінің ауысуы.","Ішкі ақыл-ой жоспарының сыртқы құралдармен әдіс тәсілдерді қолдану формасы."],"answer":0},
+            {"id":116,"q":"Адамның мақсатқа бағытталған өзінің қоршаған ортадағы шындықты талдаудағы бағытын өзгертуге білімін жетілдіруге өзінің материалдық және рухани құндылығын қанағаттандыруға бағытталған әрекеті:","opts":["Еңбек.","Оқу.","Ойын.","Қарым-қатынас.","Жұмыс."],"answer":0},
+            {"id":117,"q":"Қабылданған нәрсенің ұдайы бірқалыптылығы –бұл:","opts":["Константтылығы.","Мағыналылығы.","Тұтастық.","Құрылымдық.","Апперцепция."],"answer":0},
+            {"id":118,"q":"Мінез бітісі бұл:","opts":["Акцентуация.","Фрустрация.","Аффект.","Депривация.","Психопатия."],"answer":0,"noteKind":"жуық","note":"Мінез бітісі — тұрақты қасиет. Акцентуация — оның шамадан тыс айқындалуы, жалпы анықтамасы емес."},
+            {"id":119,"q":"Қабілет бұл:","opts":["Анықталған әрекетті меңгеру жағдайының жеке ерекшеліктерінің көрінуі.","Тұлға мотивтерінің біртұтастығы.","Адамның шындыққа қарым-қатынасын көрсететін жеке өзгешеліктері.","Мінездің интеллектуалды бітістері.","Психиканың әрекет динамикасында көрінетін тұлғаның жеке құрылымы."],"answer":0},
+            {"id":120,"q":"Анализаторлар сезгіштігінің тітіркендіргіштер жүйесінің әсерімен өзгеруі:","opts":["Адаптация.","Айырма табалдырыєы.","Синестезия.","Сенсибилизация.","Түйсіктердің өзара әрекет."],"answer":0},
+            {"id":121,"q":"Бағдар бұл:","opts":["Іс-әрекетке саналы дайындық.","Өзін-өзі тәрбиелеу жоспары.","Әлем мен қоғам туралы елестер.","Адам шындықта басшылық жасайтын образ.","Адамның өз көзқарастарына сәйкес әрекет етуінің мотивтерінің жүйесі."],"answer":0,"noteKind":"жуық","note":"Бағдар — әрекетке дайындық. Психологиялық бағдар әрдайым саналы бола бермейді."},
+            {"id":122,"q":"Жоғары нерв іс-әрекетінің типі бұл:","opts":["Темпераменттің физиологиялық негізі.","Адам қабылетінің негізі.","Танымдық іс-әрекеттің физиологиялық негізі.","И. П. Павлов ілімінің мәні.","Эмоцияның физиологиялық негізі."],"answer":0},
+            {"id":123,"q":"Адам миымен психикасының байланысын дәлелдеңіз:","opts":["Адам бас миының зақымдануы, адам психикалық іс-әрекетініі бұзылуына әкеледі.","Психикалық әрекет рефлекторлы жетілдіріледі.","Психикалық әрекет қоршаєан орта және ми қызметіне байлынысты.","Мінез-құлық бірініші және екінші сигнал системаларымен реттеледі.","Адам мінез-құлқының күрделілігі оның миының көлеміне тәуелді."],"answer":0},
+            {"id":124,"q":"Жануарлардың интеллектуалдық қылықтарының анықтамасын көрсетіңіз:","opts":["Заттар мен құбылыстар арасында байланыстарды орната білуге қабілеттілік.","Заттар мен құбылыстарды тұтастай бейнелеуге қабілеттілік.","Шартсыз рефлекстерге негізделген мінез-құлық формасы.","Еңбек құралдарын жасауға және сақтауға қабілеттілік.","Жануарлардың туа біткен мінез-құлықтары."],"answer":0},
+            {"id":125,"q":"“Ми және психика” ғылыми жұмысының авторы:","opts":["Лурия А. Р.","Леонтьев А. Н.","Рубинштейн С. Л.","Выготский Л. С.","Гальперин П. Я."],"answer":0},
+            {"id":126,"q":"Жазба белгілерінің жүйесіне сәйкес келетін, бір маєына мен маңызды білдіретін қабылданған немесе айтылған дыбыстар жиынтығы:","opts":["Сөйлеу.","Сөз.","Тіл.","Монолог.","Диалог."],"answer":1},
+            {"id":127,"q":"Адамдар үшін белгілі бір Мәнді және маңызды білдіретін дыбыстар үйлесімділігімен берілетін шартты белгілер жүйесі:","opts":["Тіл.","Сөйлеу.","Өлең.","Тақырып.","Буындар."],"answer":0},
+            {"id":128,"q":"Зейіннің бөлінуі- бұл:","opts":["Бірнеше іс-әрекет түрін орындау қабілеттілігі.","Зейінді іс-әрекетке толықтай шоғырландыру нәтижесінде зейіннің объектіге тұрақталыну дәрежесі.","Қандай да бір іс-әрекетке немесе затқа ұзақ уақыт зейінді бөлу.","Қойылған жаңа міндетке байланысты зейінді бір объектіден екіншіге немесе іс-әрекеттің бір түрінен басқа іс-әрекетке аудару.","Адамның өз зейінін бір объектіге шоғырландыруға немесе бөле алмауы, бұл жеке бас бітісі."],"answer":0},
+            {"id":129,"q":"Бірнеше пікірлердің негізінде қорытынды жасалынатын ойлау формасы:","opts":["Шешім.","Қорытынды.","Анализ.","Ой қорытындысы.","Ой тасымалы."],"answer":3},
+            {"id":130,"q":"Сөзбен немесе сөздер тобымен анықталатын заттар мен құбылыстардың қатынасы мен байланысы арасындаєы Мәнді қасиеттерді бейнелейтін ойлау формасы:","opts":["Түсінік.","Пікір.","Қайта қарастыру.","Анализ.","Ой қорытындысы."],"answer":0},
+            {"id":131,"q":"Қабылдаудың адамның психикалық өмірінің мазмұнына, тәуелділігі жеке бастың ерекшеліктеріне, алдыңғы тәжірибесіне тәуелділігі:","opts":["Апперцепция.","Мәнерлілік.","Құрылым.","Тұтастық.","Заттық."],"answer":0},
+            {"id":132,"q":"Сананың құрылымын көрсетіңіз:","opts":["Жиынтық.","Ырықтылықтан кейін.","Ырықтылыққа дейін.","Қалдық.","Ырықты."],"answer":0,"noteKind":"жуық","note":"Берілген нұсқалар сананың құрылымын ашпайды. «Жиынтық» — тек шартты таңдау; нақты оқу жауабы ретінде жаттамаңыз."},
+            {"id":133,"q":"Зейіннің қандай қасиетіне байланысты адам сыртқы орта жағдайына бейімделе алады, өзгерген жағдайдағы әртүрлі элементтердің маңызын анықтай алады:","opts":["Аудару.","Тұрақтылық.","Көлем.","Бөлінушілік.","Шоғырландыру."],"answer":0},
+            {"id":134,"q":"Адамның ішкі қорын жүзеге асыратын және мақсатқа жетуде әрекетке қосымша мотив жасайтын эмоционалдық құбылыс формасы:","opts":["Стеникалық эмоция.","Мотивтер күресі.","Шешім қабылдау.","Апатия.","Инсайт."],"answer":0},
+            {"id":135,"q":"Қойылған мақсатқа жетуде және пайда болған кедергілерді жеңуде адамның өз мінез-құлқын ұзақ уақыт бағыттап, қадағалай алу қабілеті:","opts":["Өзін-өзі меңгеру.","Тоқтамға келгіштік.","Тәртіптілік.","Ұйымшылдық.","Принципшілдік."],"answer":0,"noteKind":"жуық","note":"Кедергілерге қарамастан мақсатқа ұзақ ұмтылу — табандылық. Мұндай нұсқа жоқ. «Өзін-өзі меңгеру» сұрақтағы өзін қадағалау бөлігін ғана қамтиды."},
+            {"id":136,"q":"Шындықпен ешқандай байланысы жоқ фантастикалық көріністер:","opts":["Иллюзиялар.","Елестер.","Галлюцинациялар.","Армандар.","Түс көру."],"answer":2,"noteKind":"даулы","note":"Галлюцинация — нақты сыртқы нысансыз қабылдау. «Фантастикалық көрініс» өздігінен галлюцинацияны анықтамайды."},
+            {"id":137,"q":"Қарым-қатынастың перцептивтік жағы бұл:","opts":["Өзара қабылдау.","Ақпаратпен алмасу.","Тілдік қатынас.","Сезіммен, эмоциямен алмасу.","Әрекетпен, сөзбен алмасу."],"answer":0},
+            {"id":138,"q":"Қайта жаңғырту процесінің кезеңі болмайтын ұғымды алып таста:","opts":["Топтау.","Тану.","Еске алу.","Меншікті жаңғырту.","Еске түсіру."],"answer":0},
+            {"id":139,"q":"Нерв жүйесінің күшті тітіркендіргіштеріне төзу қабілеті, нерв клетткаларының шыдамдылығы және жұмысқа қабілеттілігі сипатталады:","opts":["Күші.","Тепе-теңдігі.","Икемділігі.","Өзгермелілігі.","Қозғалмалылығы."],"answer":0},
+            {"id":140,"q":"Ой операциясы:","opts":["Жіктеу, абстракциялау.","Фрустрация, стресс.","Көлемі, бөлінуі.","Көрнекі-амалдық, көрнекі-бейнелік.","ұғым, пікір."],"answer":0},
+            {"id":141,"q":"Грек тілінен аударғанда «заттардың мөлшер шамаластығы» деген сөздер нені білдіреді:","opts":["Темперамент.","Мінез.","Қабілет.","Телоит.","Сезім."],"answer":0,"noteKind":"даулы","note":"Күтілетін ұғым — темперамент. Алайда temperamentum — латын сөзі, грек сөзі емес."},
+            {"id":142,"q":"Жанның тәннен бөлінбейтіні туралы тұжырымды алғаш ұсынған:","opts":["Аристотель ","Демокрит.","Платон.","Сократ.","В. Спиноза."],"answer":0},
+            {"id":143,"q":"Нәтижесінде бір немесе бірнеше пікірден жаңа пікір шығатын ойлар арасындағы байланыс:","opts":["Ой қорытындысы.","Бірлік қортынды.","Пікір.","Шынайы қорытынды.","Жалпы қорытынды."],"answer":0},
+            {"id":144,"q":"Адамның барлық қылықтарына көрік беретін тұрақты эмоционалдық қалып – бұл:","opts":["Көңіл – күй.","Сезім ","Мимикалық эмоция.","Аффект.","Құмарлық."],"answer":0},
+            {"id":145,"q":"Түйсікке тән:","opts":["Барлық тіршілік иесіне.","Тек адамға.","Тек жануарларға","Антрополдтарға.","Адам тәріздес маймылдарға."],"answer":0,"noteKind":"жуық","note":"Түйсік адамға және сезім жүйесі бар жануарларға тән; «барлық тіршілік иесіне» деген нұсқа тым кең. Тек адамға немесе тек жануарларға деу де сәйкес емес."},
+            {"id":146,"q":"Өзекті қажеттіліктердің қанағаттандыруды жабатын кедергілерге жауап:","opts":["Фрустрация.","Депривация","Стресс.","Аффект.","Ступор."],"answer":0},
+            {"id":147,"q":"Белгілі бір қажеттіліктерді қанағаттандыруға байланысты болатын әрекетке түрткі бұл:","opts":["Мотив.","Жеке тұлға қасиеттері.","Эмоция.","Ерік.","Қажеттілік."],"answer":0},
+            {"id":148,"q":"Ешнәрсеге алаңдамай және зейінді әлсіретпей қандайда бір объектігі ұзақ уақыт шоғырландыру зейіншіл қандай қасиеті:","opts":["Тұрақтылығы.","Шоғырландыруы.","Бөлінуі.","Көлемі.","Ауысуы."],"answer":0},
+            {"id":149,"q":"Көркем әдебиетті оқутыды жүзеге асатын қиял түрі:","opts":["Қайта жолау.","Шығармашылық.","Ырықсыз.","Ырықты.","Арман."],"answer":0,"noteKind":"мәтін","note":"Қайта жасау қиялы меңзелген. Ол файлдағы «Қайта жолау» нұсқасында қате жазылған."},
+            {"id":150,"q":"Сангвиникалық темпераментте нерв жүйесі типтерінің арақатынасы қандай:","opts":["Күшті, тепе тең, қозғалыш.","Күшті, тепе-тең емес, қозғалғыш.","Күшті, тепе-тең, бөлу.","Әлсіз тип.","Әлсіз, тепе-тең, бөлу."],"answer":0,"noteKind":"мәтін","note":"Дұрыс сипаттама: күшті, тепе-тең, қозғалғыш. Бірінші нұсқаның соңғы сөзі түпнұсқада қате жазылған."},
+            {"id":151,"q":"Адамның бір уақытта бірнеше әрекетті орындай алуынан көрінетін зейін қасиеті:","opts":["Бөлінуі.","Шоғырлануы.","Көлемі.","Тұрақтылығы.","Ауысуы."],"answer":0},
+            {"id":152,"q":"Нерв клеткаларының бір-бірмен байланысқан жері:","opts":["Синапстар.","Дендриттер.","Миелендік қабық.","Аксондар.","Ретикулярлық формация."],"answer":0},
+            {"id":153,"q":"Көңіл күйдің жиі-жиі ауысуымын, көңіл күйдің бірде көтеріліп, бірде түсуімен сипатталатын мінез типі:","opts":["Циклондық.","Қозғыш.","Гипертимдік.","Мазасыз.","Мотивтік."],"answer":0,"noteKind":"мәтін","note":"Мұнда циклоидтік немесе циклотимдік тип меңзеледі. Файлда «Циклондық» деп берілген."},
+            {"id":154,"q":"Материалдық тітіркендргіштердің сезім мүшелелеріне бірдей жаєдайда әсер етуінен қандай танымдық процесстер пайда болады:","opts":["Қабылдау-түйсік.","Эмоция-зейін.","Ес-эмоция.","Қиял-эмоция.","Ойла-қиял."],"answer":0},
+            {"id":155,"q":"Адамға ғана тән психикалық бейінелеудің жоғарғы формасы-бұл:","opts":["Өзіндік сана.","Эмоция.","Ерік.","Рефлекс.","Мотив."],"answer":0,"noteKind":"жуық","note":"Оқу курсындағы қалыпты жауап — сана. «Өзіндік сана» — сананың бір қыры, бірақ «сана» жеке нұсқа ретінде берілмеген."},
+            {"id":156,"q":"Ырықсыз зейіннің пайда болу жағдайы:","opts":["Күшті тітіркендіргіштің әрекеті.","Белсенді ойлау.","Мақсатты қою.","Эмоцаналдық жағдай.","Еріктің көрінуі."],"answer":0},
+            {"id":157,"q":"Белсендіктің керек емес көріністерін ұстауда көрінетн ерік қызметі-бұл:","opts":["Тежеуші ","Итермелеуші.","Реттеуші.","Қосымша мотивацияны мобилдеу.","Белгі беруші."],"answer":0},
+            {"id":158,"q":"Тұрмыстық психология:","opts":["Күнделікті тәжірибе барысында туатын білімдерге негізделеді.","Психололгиялық ғылыми-техникалық мәселелерін шешуге бағытталған.","Психологиялық таным пәнінің жасырын мәнді қасиеттерін анықтайды.","Психололгиялық мәліметтерді жинау әдістерінің мүмкіндіктерін белсенді қолданады.","Жаңа білім, теория және концепцияларды жасауға ұмтылыды."],"answer":0},
+            {"id":159,"q":"Жоғары нерв қызметінің әлсіз типін сипаттайды:","opts":["Меланхолик.","Флегматик.","Сангвиник.","Халерик.","Аралас тип."],"answer":0},
+            {"id":160,"q":"Ұқыптылық, жанашырлық, жомарттық – бұл:","opts":["Жеке тұлғаның заттарға қарым-қатынасын сипаттайтын ерекшеліктер.","Өзгелерге қарым-қатынаста көрінетін ерекшеліктер.","Адамның өз-өзіне қатынас жүйесі.","Іс-әрекетте көрінетін ерекшеліктер.","Жанұяға қатынасты сипаттайтын ерекшеліктер."],"answer":1,"noteKind":"даулы","note":"Жанашырлық пен жомарттық өзгелерге қатынасты білдіреді. Ұқыптылық әрекетке не заттарға қатынасты да сипаттай алады."},
+            {"id":161,"q":"Төмендегі жағдаяттардың қайсысы үйретуге мысал болуы мүмкін:","opts":["Қыз қағазды қоқыс салғышқа тастады.","Баланы итерді, және ол құлайды.","Әйел автомобильдің есігіне қолын қыстырып алғанда қолының ауырғандығын сезінеді.","Ер адам темекіні иіскеген сайын түшкіреді.","Адам көзіне бір нәрсе түсіп кеткенде көзін жыпылықтатады."],"answer":0,"noteKind":"даулы","note":"Қағазды қоқысқа тастау — үйренілген әрекетке ең жақын мысал. Мәтін оны нақты қалай үйренгенін көрсетпейді."},
+            {"id":162,"q":"Өзіндік психикалық процестерді және оның жағдайымен өту кезеңі немесе одан кейін субъектілерден бұл:","opts":["Өзін байқау.","Байқау.","Эксперимент.","Тестілеу.","Лабораториялық эксперимент."],"answer":0},
+            {"id":163,"q":"Адамның-адамзат тумысына екендігін көрсететін ұғым:","opts":["Индивид.","Жеке тұлға.","Жекелік.","Азамат.","Іс-әрекет субьектісі."],"answer":0},
+            {"id":164,"q":"Адамның қоршаған әлеуметтік ортаны басқаруға талпынысын және өзгелердің үстінен бақылау жасаудан қанағат алуын көрсетуі:","opts":["Үстемдік мотиві.","Жетістіктер мотиві.","Агрессиялық мотив.","Сәтсіздіктерден қашу мотиві.","Қайта қарау мотиві."],"answer":0},
+            {"id":165,"q":"Келтіріліп жазылғандардың ішінен ойлауды нақтырақ сипаттайтынын таңдаңыз:","opts":["Ойлау-шындықты бейнелеуді жалпылау, нақтылау.","Ойлау - санадан шығатын қарапайым ассоциациялық тізбек.","Ойлау - бейнені өңдеу процесі.","Сананың белсенді процесі.","Ойлау бұл- сезімталдық тәжірибе мәліметі."],"answer":0},
+            {"id":166,"q":"Пассивті және активті қабылдау ажыратылады:","opts":["Психикалық белсенділік деңгейі бойынша.","Нәрселердің сәлеленуі бойынша.","Материяның өмір сүру формасы бойынша.","Сәулеленуі бойынша.","Түйсінудің интенсивтілігі бойынша."],"answer":0},
+            {"id":167,"q":"Нәрсенің жеке элементтерге бөліп және оларды салыстыруда көрінетін ойлау операциясы қалай аталады:","opts":["Талдау.","Жинақтау.","Абстракция.","Жалпылау.","Салыстыру."],"answer":0,"noteKind":"даулы","note":"Бөліктерге бөлу — талдау; салыстыру — бөлек операция. Сұрақта екеуі араласып кеткен."},
+            {"id":168,"q":"Ерікті ес-бұл:","opts":["Мақсатты есте қалдыру.","Арнайы нұсқаусыз есте қалдыру.","Образды есте қалдыру.","Қозғалыстарды есте қалдыру.","Эмоциялық жағдайды есте қалдыру."],"answer":0},
+            {"id":169,"q":"Өте аз белгілерді байқауда көрінетін қабілеттілік тәріздес адам құрылымы, бірақ бар болған детальдар сипатталады:","opts":["Байқағыштық.","Мағыналылық.","Иллюзия.","Перцевтивті әсер.","Біртұтастық."],"answer":0},
+            {"id":170,"q":"Г. Айзеніктің концепциясына сәйкес эмоционалды тұрақсыз интроверт – бұл:","opts":["Меланхолик.","Сангвиник.","Флегматик.","Атлетик.","Холерик."],"answer":0},
+            {"id":171,"q":"Қарым-қатынастың негізгі үш жағын белгілеңіз:","opts":["Интерактивті, перцевтивті, коммуникативті.","Реттеушілік, баќылаушылық, сигналдық.","Топтық, жеке тұлғалық, заттық.","Когнитивті, мотивационды, кондинционды.","Биологиялық, әлеуметтік, табиғаттық."],"answer":0},
+            {"id":172,"q":"Интенсивтілік, бірізділік, кеңістіктік сапа – бұл:","opts":["Түйсік.","Қабылдау.","Ес.","Ойлау.","Зейін."],"answer":0},
+            {"id":173,"q":"Келтірілген мысалдардың қайсысы қабылдаудың иллюзиялануын үздік сипаттайды:","opts":["Толық адам қара киімде сымбаттырақ және еркін көрінеді.","Студент емтиханнан қорқады және барлығын негативті түсте қабылдайды.","Кедей адам өмірде бәрінен маңызды ақша деп ойлайды.","Ер адамдардың көпшілігі сары адамдардың интеллектілік деңгейі төмен деп есептейді.","Қайын ене мен күйеу бала арасында қарым-қатынас көбіне қысымда болады."],"answer":0},
+            {"id":174,"q":"Адамның психологиялық ерекшелігі, оның өзге адамдардан өзіндік айырмашылығын құрайтын үйлесім бұл:","opts":["Жекелік.","Адам.","Индивид.","Субьект.","Жеке тұлға."],"answer":0},
+            {"id":175,"q":"Қоршаған әлемнің жалпылай және тұтастай тану процесі:","opts":["Ойлау.","Түйсік.","Қабылдау.","Ес.","Эмоция"],"answer":0,"noteKind":"даулы","note":"Жалпылау ойлауға тән, тұтас бейнелеу қабылдауға тән. «Жалпылай» деген белгіге сүйеніп, ойлау таңдалды."},
+            {"id":176,"q":"Психикалық құбылыстардың пайда болу даму заңдылықтарын зерттейтін ғылым:","opts":["Психология","Физиология.","Философия.","Анатомия.","Педагогика."],"answer":0},
+            {"id":177,"q":"Адамның мақсатқа бағытталған өзінің қоршаған ортадағы шындықты талдаудағы бағытын өзгертуге білімін жетілдіруге өзінің материалдық және рухани құндылығын қанағаттандыруға бағытталған әрекеті:","opts":["Еңбек."," Оқу."," Ойын."," Қарым-қатынас."," Жұмыс."],"answer":0},
+            {"id":178,"q":"«Жан қозғаушы күш, ол материалды атомнан құралады және тән өлгенде ол да өледі»- деп айтқан ғұлама:","opts":["Демокрит","Платон","Аристотель.","Дарвин.","Сеченов."],"answer":0},
+            {"id":179,"q":"Алғашқы қоғамда адамның, жан жануарлардың, өсімдіктердің және басқа нәрселердің бәрінде жан болады дейтін түсінік:","opts":["Анимизм"," Психизм.","Панпсихизм","Нейропсихизм."," Материализм."],"answer":0},
+            {"id":180,"q":"Психологияның негізгі принциптері:","opts":["Детерминизм, сана мен іс-әрекет бірлігі, даму.","Объективтілік, жеке бастық.","Жүйелілік, бірізділік, үздіксіздік.","Продуктивтілік және талап жоғарылығы.","Табиғилық, ғылымилық. "],"answer":0},
+            {"id":181,"q":"Детерминизм принципін енгізген ғалым:","opts":[" Демокрит.","Аристотель."," Вольф."," Вундт.","Декарт."],"answer":0,"noteKind":"даулы","note":"Демокрит — себептілік ұстанымының антикалық өкілі. «Принципті енгізген» деген тұжырым кезең мен теорияны нақтыламайды."},
+            {"id":182,"q":"Арнаулы психологияның салалары:","opts":["Олигофренопсихология,сурдопсихология,тифлопсихология.","Салыстырмалы психология, олигофренопсихология, жалпыпсихология.","Жалпы психология, сурдопсихология, жас ерекшелік психологиясы.","Сурдопсихология,тифлопсихология,еңбек психологиясы.","Әлеуметтік психология,балалар психологиясы,заң психологиясы."],"answer":0},
+            {"id":183,"q":"1879ж. Лейпципте ашылған тұңғыш лабаратория кімнің есімен байланысты:","opts":["В. Вундт. ","Л. С. Выготский.","Ж. Аймауытов."," А. Темірбеков."," Б. М. Теплов."],"answer":0},
+            {"id":184,"q":"1910 ж. табиғи эксперименттің негізін қалаған:","opts":["Н. М. Ливано","Л. С. Выготский.","А. А. Ухтомский ","А. Ф. Лазурский.","С. Л. Рубинштейн."],"answer":3},
+            {"id":185,"q":"Егер зерттеуді ұйымдастыру уақыттағы іс-әрекет және зерттеушілерді жүйелілікпен зерттеумен сипатталса, бұл:","opts":["Лонгитюд әдісі. ","Материалды сандық. .","Салыстырмалы әдіс."," Интерпретациялық әдіс.","Эмпирикалық әдіс."],"answer":0},
+            {"id":186,"q":"Психикалық процесс-бұл:","opts":["Түйсік, қабылдау, ойлау.","Ес, темперамент, сөйлеу. "," Эмоция, мінез, ерік."," Темперамент, мінез, қабілет."," Қайталап жазу."],"answer":0},
+            {"id":187,"q":"Психика . . . қасиеті:","opts":["Мидың.","Жанның."," Адамның.","Бейне.","Барлық тіршіліктің."],"answer":0},
+            {"id":188,"q":"Психиканың ең жоғары формасы:","opts":[" Адамның санасы. "," Жануар санасы.","Әрекет. ","Іс-әрекет."," Бейне."],"answer":0},
+            {"id":189,"q":"Сананың пайда болу негізі:","opts":[" Еңбек пен қоғамдық қатынастардан ","Табиғаттан.","Табиғаттан тыс күштен.","Тума беріледі.","Адамның өзіндік әрекетінен."],"answer":0},
+            {"id":190,"q":"Қалыптасқан дағдының, яғни бір дағдыға жағымсыз әсердің болуы-бұл:","opts":["Әдет.","Көшіру","Бейімділік."," Рецепция.","Интерференция."],"answer":4},
+            {"id":191,"q":"Зейіннің  шоғырлануы:","opts":["Зейінді объектіге шоғырландыру дәрежесі.","Зейін саласында бірнеше объектілерді ұстау мүмкіндігі.","Зейінді бір объектіден басқаға мақсатты аудару.  ","Зейінді объектіге шоғырландыру ұзақтығы.","Бір уақытта зейіннің қамти алатын объектілер саны."],"answer":0},
+            {"id":192,"q":"Доминанта түсінігін ғылыми айналымға енгізген :","opts":["А.А.Ухтомский","В. М. Бехтерев.","У.Нейссер.","П. Я. Гальперин.","И. П. Павлов."],"answer":0},
+            {"id":193,"q":"Зейін көлемін анықтайтын  аспап:","opts":[" Тахистоскоп."," Доминанта."," Компьютер.","  Тахис.","  Стоскоп."],"answer":0},
+            {"id":194,"q":"Зейінінің негізгі қасиеттері:","opts":["Тұрақтылығы, аударылуы,бөлінушілігі, шоғырландырылуы."," Тұрақтылығы, көлемі, еріксіз.","Қабылдауға қосымша, импатиялық, интерактивті.","Уақыттың қысқалығы, ұзақтылығы, сәттілігі."," Нақтылығы, көлемі, жүйелілігі."],"answer":0},
+            {"id":195,"q":"Зейіннің объектіге ұзақ уақыт тұрақтай алуы:","opts":["Тұрақтылық."," Концентрация.","Көлем.","Ауысуы.","Бөлінуі."],"answer":0},
+            {"id":196,"q":"Арнайы күш жұмсамай орындалатын зейіннің түрі","opts":["Ырықсыз."," Табиғи үйреншікті."," Әлеуметтік тәуелді.","Ырықты."," Тәуелсіз."],"answer":0,"noteKind":"даулы","note":"Ырықсыз зейін ерік күшінсіз туады. Іс қызықты болып кеткенде үйреншікті зейін де арнайы күш жұмсамай сақтала алады."},
+            {"id":197,"q":"Сыртқы дүние заттары мен құбылыстарының жеке қасиеттерінің сезім мүшелеріне тікелей әсер етуінен пайда болған мидағы бейнелер:","opts":["Түйсік.","Ойлау.","Ерік.","Қабылдау."," Сөйлеу."],"answer":0},
+            {"id":198,"q":"Проприоцептивті түйсіктің қызметі:","opts":["Кеңістіктегі дененің орналасу координациясы "," интуитивті алдын - ала сезінудің қызметі."," Ішкі гомеостазды сақтау.","Қоршаған орта туралы ақпараттарды қайта өңдеу.","Күшті тітіркендірігіштерге бейімделу."],"answer":0},
+            {"id":199,"q":"Хроматикалық түстер:","opts":["Қызыл, сары, жасыл, көгілдір, көк, күлгін, қызғылт сары.","Қызыл, қара,ақ.","Ақ, қара , сары."," Күлігін, сары, қара.","Ақ, қара."],"answer":0},
+            {"id":200,"q":"Түйсіктің физиологиялық негізі:","opts":["Анализатор ","Кинестезия."," Психика.","Температура."," Таным."],"answer":0},
+            {"id":201,"q":"Тері үстіндегі дірілдің ауамен өзара әрекетінің тууына қозғаушы немесе терінің дірілдеуін білдіретін түйсік:","opts":[" Вибрациялық. ."," Кинестезиялық. ."," Статикалық. ."," Температуралық. .","Иіс."],"answer":0},
+            {"id":202,"q":"Түйсік қасиеттері:","opts":["Түйсік сапасы, түйсік қарқыны, түйсік ұзақтығы."," Түйсік сапасы, ой, ес.","Таным, анализатор, түйсік ұзақтығы.","Анализатор, түйсік ұзақтығы.","Түйсік қарқыны, таным, мотив."],"answer":0},
+            {"id":203,"q":"Материалдық әлемнің құбылыстары мен заттары жекеленген қасиеттерінің бейнеленуі:","opts":[" Түйсік.","Қабылдау.","Ойлау."," Ес."," Сезім."],"answer":0},
+            {"id":204,"q":"Тең басу түйсіктері:","opts":[" Статикалық түйсіктер.","Кинестикалық түйсіктер."," Вибрациялық.","Органикалық түйсіктер."," Дәм түйсіктері."],"answer":0},
+            {"id":205,"q":"Көздің түстерді айыра алмайтын кемістігі:","opts":["  Дальтонизм "," Хроматикалық."," Конвергеренция."," Ахроматикалық.","Аккомадация."],"answer":0},
+            {"id":206,"q":"Адаптация -  бұл:","opts":["Тітіркендіргіштер әсерінен анализаторлардың сезімділігінің біртіндеп бейімделуі.","Объективті тіркелген, бірақ адам саналмаған ағзаның тітіркендіргіштерге жауап қайтаруы."," Бір анализатор сезімділігінің өзара әркеттесу нәтижесінде басымдылығы.","Тітіркендірігіщтердің өзара әркеттесу нәтижесінде басымдылығы.","Терінің фотосезгіштігінің жоғарлауы."],"answer":0},
+            {"id":207,"q":"Аз мағыналы, бірақ маңызды бөлшектерді байқап қалатын жеке тұлғаның қасиеті:","opts":["Байқағыштық."," Апперцепция.","Мінез."," Иллюзия.","Тұрақтылық."],"answer":0},
+            {"id":208,"q":"Көздің түрліше қашықтықтағы заттарды көруге бейімделу қабілеттілігі:","opts":["Аккомадация "," Конвергенция."," Дальтонизм."," Спектор."," Пигмент."],"answer":0,"noteKind":"мәтін","note":"Терминнің дұрыс жазылуы — аккомодация. Файлдағы нұсқа өзгертілмеді."},
+            {"id":209,"q":"Есту рецепторының орналасқан жері:","opts":["Құлақ."," Көз.","Жүрек.","Мұрын.","Ми."],"answer":0},
+            {"id":210,"q":"Қабылдаудың қай ерекшелігі арқылы әлемді тұрақты және өзгермелі қабылдаймыз:","opts":["Тұрақтылығы."," Заттылығы.","Тұтастылығы.","Саналылығы."," Категориялығы."],"answer":0},
+            {"id":211,"q":"Заттар мен құбылыстардың өз қасиеттері және бөлшектері жиынтығымен қосылып, сезім мүшелеріне тікелей әсер етуі кезіндегі тұтас түрде бейнеленуі:","opts":["Қабылдау .","Түйсік.","Ойлау.","Ес.","Қиял."],"answer":0},
+            {"id":212,"q":"Естің қай түрі жануарларда болмайды:","opts":["Сөз – логикалық. .","Эмоциялық ес.","Образдық ес.","Қозғалыс ес.","Көрнекі - әрекеттік."],"answer":0},
+            {"id":213,"q":"Ес процесіндегі байланыстар:","opts":["Адаптация.","Филогенез.","Онтогенез.","Ассоциация.","Доминанта."],"answer":3},
+            {"id":214,"q":"Толып жатқан объектілердің ішінен адамның қажеттілігіне, қызығушылығына және бағыттылығына байланысты заттарды іріктеп  қабылдай алуы:","opts":["Таңдамалылығы.","Тұтастай.","Уақытты.","Апперцепциялылығы.","Иллюзиялығы."],"answer":0},
+            {"id":215,"q":"Адам әуенді тыңдағанда бөлек дыбыстарды естімейді тұтас қабылдау  ерекшелігі:","opts":["Тұтастылық.","Тұрақтылық. ","Заттылық. ","Саналылық. ","Құрылымдылық. "],"answer":0,"noteKind":"даулы","note":"Әуенді бөлек дыбыстар емес, бүтін күйінде қабылдау — тұтастық. Әуендегі дыбыстардың өзара қатынасы сұралса, ол құрылымдылыққа қатысты болар еді."},
+            {"id":216,"q":"Қабылданған нәрсенің ұдайы бірқалыптылығы:","opts":["Константтылығы.","Мағыналылығы.","Тұтастық.","Құрылымдық. ","Апперцепция."],"answer":0},
+            {"id":217,"q":"Бұрын қабылдағанды қайта кезіккенде еске түсіру:","opts":["Тану.","Есте сақтау.","Ұмыту.","Қайта жаңғырту.","Арнайы есте қалдыру."],"answer":0},
+            {"id":218,"q":"Түрлі пішіндегі бейнелерді еске қалдыру қабілеті:","opts":["Бейнелік ес ","Эмоциялық ес.","Қозғалыс ес.","Сөз-логикалық ес.","Эйдетикалық ес."],"answer":0},
+            {"id":219,"q":"Адам заттар мен құбылыстарды көз алдында нақты елестетіп, олардың жеке қасиеттері мен бөлшектерін айқын ажырата алуы:","opts":["Эйдетикалық ес.","Ырықты ес.","Сөз- мағыналық ес.","Эмоциялық ес.","Бейнелі ес."],"answer":0},
+            {"id":220,"q":"Реминисценция - бұл:","opts":["Бұрын ұмытылғанды, еріксіз еске түсіру.","Уақытша ұмыту.","Қайта қабылдау арқылы, материалды меңгеру.","Өтілген материал, қабылданбайды және танылмайды.","Амнезия ықпалы."],"answer":0,"noteKind":"жуық","note":"Реминисценция — материалды уақыт өткен соң жақсырақ қайта жаңғырту. Еріксіз еске түсіру деген жауап толық емес."},
+            {"id":221,"q":"Абстракция, бұл:","opts":["Шындықтағы заттар мен құбылыстарды жалпылау арқылы оның елеулі қасиеттерін басқа қасиеттерінен ойша бөліп алу ","Біртекті заттардың, құбылыстардың ортақ қасиеттерін оймен біріктіру.","Синтездеу.","Шындықтағы заттар мен құбылыстарды жалпылау арқылы оның елеулі қасиеттерін басқа қасиеттерін жалпылау.","Анализдеу."],"answer":0},
+            {"id":222,"q":"Жалпыдан жекеге қарай жүретін ой қортындысы:","opts":["Индукция.","Дедукция.","Пікір.","Ой қортындысы.","Пайымдау"],"answer":1},
+            {"id":223,"q":"Ой арқылы түрлі заттар мен құбылыстардың мәнді жақтарын жеке бөліктерге бөлу:","opts":["Анализ.","Синтез.","Абстракция.","Жалпылау.","Дедукция."],"answer":0},
+            {"id":224,"q":"Іс жүзіндегі міндеттерді шешуге бағытталған ойлаудың түрі:","opts":["Практикалық.","Ырықты, ырықсыз.","Көрнекі-бейнелі.","Абстрактылы- логикалық.","Теориялық."],"answer":0},
+            {"id":225,"q":"Объектілердің арасындағы ұқсастық пен  айырмашылықты анықтауға негізделген ойлау операциясы","opts":["Нақтылау.","Анализ.","Қортынды.","Синтез.","Салыстыру."],"answer":4},
+            {"id":226,"q":"Ақыл-ой іс-әрекетінің жемісі, жалпы белгілердің бейнелеу формасы және шынайы құбылыстың сапасы болып табылады:","opts":["Түсінік.","Ой қорытындысы.","Операция.","Жалпылау.","Индукция."],"answer":0},
+            {"id":227,"q":"Шындықтағы заттар мен құбылыстардың арасындағы байланыстарды, олардың қасиеттерін бейнелейтін ойлаудың формасы:","opts":["Пікір.","Ұғым.","Анализ.","Синтез.","Ой қорытындысы."],"answer":0},
+            {"id":228,"q":"Жалпы және жанама шындықтың бейнеленуімен сипатталатын танымдық іс-әрекет:","opts":["Ойлау.","Эмоция.","Қабылдау.","Ес.","Түйсік."],"answer":0},
+            {"id":229,"q":"Заттар мен құбылыстардың мәнді белгілері мен ерекшеліктерін бейнелейтін жалпылаушы ойлау формасы:","opts":["Ұғым.","Пікір.","Ой қорытындысы.","Анализ.","Синтез."],"answer":0},
+            {"id":230,"q":"Белгілі бір ақпаратты білдіретін белгілер жүйесі:","opts":["Сөйлеу.","Зейін.","Ойлау.","Түсіну.   ","Қабылдау."],"answer":0,"noteKind":"жуық","note":"Белгілер жүйесі — тіл. «Тіл» нұсқаларда жоқ; сөйлеу — сол жүйені қолдану, сондықтан ең жақын нұсқа ғана."},
+            {"id":231,"q":"Екі немесе одан да көп субъектілердің таңбалық ақпараттарды (оның ішінде кідірістер, үнсіздік ым-ишара) көлденеңнен алмасудан көрінетін сөйлеу түрі:","opts":["Диалог.","Реплика.","Монолог","Ішкі сөйлеу.","Жазбаша сөйлеу."],"answer":0},
+            {"id":232,"q":"Өз-өзіне бағытталған сөйлеудің түрін анықтандар:","opts":["Эгоцентрикалық.","Ауызша.","Жазбаша.","Ішкі.","Коммуникативтік."],"answer":0,"noteKind":"даулы","note":"Бала өзіне дауыстап сөйлесе — эгоцентрикалық сөйлеу. Дауыссыз сөйлеу болса, ішкі сөйлеу де сәйкес келеді. Сұрақ бұл айырманы ашпайды."},
+            {"id":233,"q":"Бұл сөйлеудің қандай түрінің ерекшеліктері: коммуникативті, реактивті, ырықсыз, экспрессивті – эмоционалды құрал негізгі рольді атқарады:","opts":["Диалогты.","Монологты.","Жазбаша.","Ауызша.","Жасырын."],"answer":0},
+            {"id":234,"q":"Бұрын қабылдау негізінде жаңа бейнелер жасауды қамтамасыз ететін психикалық процесс:","opts":["Қиял ","Түйсіктер.","Қабылдау.","Ойлау.","Ес."],"answer":0},
+            {"id":235,"q":"Өзара байланысты емес қасиеттері « желімдеу» арқылы пайда болған жаңа бейнелерді жасау тәсілі:","opts":["Аглютинация.","Гипербола.","Типтік бейнелер жасау.","Акцент жасау.","Схематизация."],"answer":0},
+            {"id":236,"q":"Заттың жеке сипаттарын, белгілерін үлкейтіп көрсететін қиялдың жасалу тәсілі:","opts":["Гипербола .","Фантазия.","Агглютинация.","Схематизация.","Типтік образ жасау."],"answer":0},
+            {"id":237,"q":"Түс көру, бұл :","opts":["Қиялдың пассивті түрі.","Шындықтың санада бейнеленуі.","Гипнозға берілушіліктің жоғары нәтижесі.","Галлюцинацияның ерекше түрі.","Қиялдың белсенді түрі."],"answer":0},
+            {"id":238,"q":"Қиялдың негізгі қызметі:","opts":["Естегі сақталған мәліметтерді қайта өңдеу.","Сезім мүшелері арқылы дүниені тану.","Қабылдау материалын пайдалану.","Материалды есте сақтау.","Көрініске сүйену."],"answer":0},
+            {"id":239,"q":"Мақсат пен мотив негізінде жаңа  бейнелерді жасайтын қиялдың түрі:","opts":["Арман.","Еріксіз.","Шығармашылық.","Ерікті.","Галлюцинация."],"answer":3},
+            {"id":240,"q":"Адамның жаңаны іздеуге итермейлейтін, ақыл-ой» іс-әркетімен байланысты сезімдері:","opts":["Интеллектуалды сезім.","Адамгершілік сезім.","Қанағаттану сезімі.","Эстетикалық сезім.","Эмоция."],"answer":0},
+            {"id":241,"q":"Қажеттіліктердің қанағатануы немесе қанағатантанбауына байланысты қоршаған болмыстың уайым түрінде психикалық бейнеленуі:","opts":["Эмоциялар","Қызығу.","Сана.","Ерік.","Сезім"],"answer":0},
+            {"id":242,"q":"Адам белсенділігін төмендетіп,әлсірететін сезімдер:","opts":["Астеникалық.","Жоғары.","Стресс.","Фобия.","Депрессия."],"answer":0},
+            {"id":243,"q":"Аморальдық сезім:","opts":["Эгоизм.","Жан ашу."," Қайғыру.","Патриотизм.","Көргіштік."],"answer":0,"noteKind":"жуық","note":"Эгоизм — өз мүддесін жоғары қоюға бейімділік, жеке эмоция емес. Нұсқалардың ішінде сұрақтағы аморальдық бағалауға ең жақын."},
+            {"id":244,"q":"Эмоциялық күйдің селқостық, енжарлық түрі:","opts":["Апатия.","Синестезия.","Апперцепция.","Атрофия.","Интеракция."],"answer":0},
+            {"id":245,"q":"Өте күшті эмоционалдық реакция:","opts":["Аффект.","Көңіл-күй.","Сезімдік мәнер.","Эмоция.","Фрустрация."],"answer":0},
+            {"id":246,"q":"Интелектуалдық сезім:","opts":["Танымдық іс-әрекетпен байланысты сезімдер.","Адамның басқа адамдарға байланысты сезімдер.","Әдемілікті сезіну.","Іс-әрекетпен байланысты сезімдер.","Белсенділікті төмендететін сезімдер."],"answer":0},
+            {"id":247,"q":"Стрестің физиологиялық негізін ашқан ғалым:","opts":["Анохин.","Павлов.","Кеннон.","Дарвин.","Вольф."],"answer":2,"noteKind":"жуық","note":"Жалпы бейімделу синдромын Ганс Селье сипаттаған, бірақ ол нұсқаларда жоқ. Уолтер Кеннон ағзаның қауіпке физиологиялық жауабын зерттеген, сондықтан берілгендерден ең жақыны."},
+            {"id":248,"q":" Амбиваленттілік-әр қандай психикалық процесс немесе күйге тән заңдылық:","opts":["Ерік.","Темперамент.","Мінез.","Сезім.","Ойлау."],"answer":3},
+            {"id":249,"q":"Эмоцияның енжарлығын, сезімнің қарпайымдылығын, қызғушылықтың әлсіздігін білдіретін күй:","opts":["Апатия.","Синетезия.","Астения.","Синдром.","Эмпатия."],"answer":0},
+            {"id":250,"q":"Танымға деген ұмтылыста көрінетін жоғары сезім:","opts":["Адамгершілік.","Қызығушылық.","Ақыл-ой.","Табандылық.","Эстетикалық."],"answer":2},
+            {"id":251,"q":"Эмоциялық жағдайдың әсері нәтижесінде күшті әрі ұзақ организмге қысым түсуінен және организмнің қорғаныс реакциясының мобилизациялық ресурстары және жауап ретінде күшті қозудың болуы:","opts":["Стресс.","Аффект.","Фрустрация.","Құмарлық.","Депрессия."],"answer":0},
+            {"id":252,"q":" Адамның тіршілігі мен іс-әрекетінің бәрі қоғамның тарихи дамуының нақты жағдайларымен байланысты, әрбір құбылыс белгілі себептен туындайды – деп қарастыратын принцип:","opts":["Детерминизм ","Саналылық.","Табиғи.","Генетикалық.","Тарихи."],"answer":0},
+            {"id":253,"q":"Стересс - бұл:","opts":["Күшті әсерлерден ширығу формасы.","Психиканың байқалу формасы.","Жаны ашушылық сезім білдіру процесі.","Адамның рухани күйі.","Нервтік импульс."],"answer":0},
+            {"id":254,"q":"Еріктің функциялары:","opts":["Реттеуші,тежеуші.","Салауаттандырушы, шынықтырушы.","Белсенді етуші, итермелеуші.","Тежеуші, белсенді етуші.","Итермелеуші, ынталандырушы."],"answer":3},
+            {"id":255,"q":"Еріктік амалға кірмейтін процес:","opts":["Ақпарат алмасу.","Ынтаның пайда болуы.","Мақсат қою.","Шешім қабылдау.","Орындау."],"answer":0},
+            {"id":256,"q":"Еріктің ұнамды қасиеттері:","opts":["Дербестік,батылдық, табандылық.","Шапшандық, ержүректік,енжарлық.","Батылдық, табандылық пысық.","Табандылық, батылдық, шыдамдылық.","Табандылық, енжарлық, пысық."],"answer":0,"noteKind":"даулы","note":"Бірінші де, төртінші де қатарда еріктің ұнамды қасиеттері берілген. Бір жауаптық кілтке бірінші қатар алынды."},
+            {"id":257,"q":"Темпераменттің  алғаш сипаттын ұсынған ғалым :","opts":["Гиппократ.","Аристотель.","Платон.","Кречмер.","Бспиноза."],"answer":0},
+            {"id":258,"q":"Қызбалық және асығыстықты сипаттайтын  темперамент типі:","opts":["Холерик.","Меланхолик.","Сангвиник.","Флегматик.","Флегмахалик."],"answer":0},
+            {"id":259,"q":"Өзгерген қоршаған орта жағдайына тез бейімделумен сипатталатын темперамент типі:","opts":["Флегматик.","Меланхоглик.","Холерик.","Сангвиник.","Флегмахолик."],"answer":3},
+            {"id":260,"q":"Темпераменттің қасиеттері:","opts":["Жүйелілік,фазалық,амбиваленттілік.","Сензитивтілік,реактивтілік, икемділік.","Фрагменттік,панорамалық, жалпылық.","Икемділік, көлем, жүйелілік.","Сензитивтілік,  жүйелілік, жалпылық."],"answer":1},
+            {"id":261,"q":"өткір тілді, жылдам, жігерлі:","opts":["Сангивиник.","Меланхолик.","Флегматик.","Холерик.","Бағынышты."],"answer":0,"noteKind":"даулы","note":"Жылдамдық пен жігер сангвиникке де, холерикке де тән болуы мүмкін. Айыру үшін жүйке процестерінің тепе-теңдігі сияқты белгі қажет."},
+            {"id":262,"q":"Холерик грек тілінен аударғанда мына мағынаны білдіреді:","opts":[" Өт.","Қан.","Қара өт.","Флигма.","Шырын."],"answer":0},
+            {"id":263,"q":"Меланхолик типі:","opts":[" Әлсіз тип.","Шыдамды тип.","Күшті тип.","Ширақ тип.","Салмақты тип."],"answer":0},
+            {"id":264,"q":"Күшті, қозу мен тежелу тепе-тең, ширақ тип:","opts":["Сангвиник.","Холерик.","Холерик.","Меланхолик.","Астеник."],"answer":0,"noteKind":"мәтін","note":"«Холерик» нұсқасы файлда екі рет қайталанған. Дұрыс жауапқа әсер етпейді."},
+            {"id":265,"q":"Жүйке жүйесінің қатты тітіркендіргіштерге төтеп беруге қабілеттілігі, нерв клеткаларының іскерлігімен, төзімділігімен сипаттағанда:","opts":["Күші.","Тепе-теңдік.","Лабильді.","Динамикалық.","Қозғалғыштық."],"answer":0},
+            {"id":266,"q":"Пайда болу жылдамдығы мен сезім күшінде және адамның жалпы қимыл-қозғалысында көрінетін жеке дара психологиялық ерекшелік","opts":["Темперамент.","Мінез.","Қабілет.","Дүниетаным.","Мұрат."],"answer":0},
+            {"id":267,"q":"Мінез:","opts":["Психикалық қасиет.","Таным процесі.","Қимыл әрекеті.","Ой тәсілі.","Психикалық күй."],"answer":0},
+            {"id":268,"q":"Мінез бітісі:","opts":["Акцентуация ","Фрустрация.","Аффект.","Депривация.","Апатия ."],"answer":0,"noteKind":"жуық","note":"Акцентуация — мінез бітісінің шамадан тыс күшеюі. Сұрақта осы негізгі белгі айтылмаған."},
+            {"id":269,"q":"Еңбекке теріс қатынасын білдіретін мінез бітісі :","opts":["Жалқаулық.","Адамгершілік.","Өзімшілдік.","Өр көкіректілік.","Тұйықтық."],"answer":0},
+            {"id":270,"q":"Мінез- қоғамдық қарым-қатынастардың : ","opts":["Жиынтығы.","Кереғарлығы.","Қалпы.","Бейімделуі.","Қабілеттілігі."],"answer":0,"noteKind":"жуық","note":"Мінез — адамның қатынасы мен әрекетінде көрінетін тұрақты қасиеттер жиынтығы. Қысқа «Жиынтығы» нұсқасы тек сөйлемді толықтырады."},
+            {"id":271,"q":"Жеке  қажеттіліктерін өтеуде көрінетін мінез бітістері:","opts":["Еріншектік.","Эгоизм.","Шешімқабылдаушылық.","Батырлық.","Жігерсіздік."],"answer":1},
+            {"id":272,"q":"Қабілеттің дамуының алғы шарттары:","opts":["Нышан.","Тілек .","Әрекет.","Дарын.  ","Дағды."],"answer":0},
+            {"id":273,"q":"Қабілет анықтамасы:","opts":["Жемісті іс-әркетті қамтамасыз ететін жеке тұлғаның  жеке даралық психологиялық ерекшеліктері.","Нышандар.","Жеке тұлғаның даралық ерекшеліктері.","Білім, іскерлік, дағды.","Дарындылық ."],"answer":0},
+            {"id":274,"q":"Қабілеттердің жоғарғы және қайталанбас деңгейдегі дамуы:","opts":["Данышпандық.","Талпынушылық.","Бейімділік.","Іскерлік.","Нышан."],"answer":0},
+            {"id":275,"q":"Белгілі бір қызмет  түрінде үлкен жетістіктерге жетуге қамтамасыз ететін адам қабілеттіліктері дамуының  жоғары деңгейі:","opts":["Дарындылық.","Ынта.","Зейін.","Қиял.","Сенім."],"answer":0},
+            {"id":276,"q":"Іс-әрекеттің анықтамасы:","opts":["Қоршаған шындықты өзгертуге бағытталған адамның ішкі және сыртқы белсенділігі.","Адам мен жануарларға тән белсенділік.","Адамның сыртқы жаңдайға бейімделуі.","Сыртқы өмір сүру жағдайына тәуелділікті көрсететін тіршілік иесінің күйі.","Қажеттіліктерді жүзеге асыру."],"answer":0},
+            {"id":277,"q":"Жалпы психологияның зерттеу пәні:","opts":["Психика.","Адам.","Жүріс – тұрыс.","Психикалық даму.","Психикалық процестер мен жеке адам қасиеттері."],"answer":0},
+            {"id":278,"q":"Психология сана туралы ғылым ретінде пайда болды:","opts":["XVII ғ.","XV ғ.","XVI ғ.","XVIII ғ.","IX  ғ."],"answer":0},
+            {"id":279,"q":"Жан туралы  трактаттың авторы:","opts":["Аристотель.","Плотон.","Демокрит.","Эпикур.","Сократ."],"answer":0},
+            {"id":280,"q":"Нақты заттарды қате қабылдау:","opts":["Иллюзия.","Агнозия .","Галлюционация.","Алжасу.","Фантазия."],"answer":0},
+            {"id":281,"q":"Ойлауды дұрыс сипаттайды:","opts":["Ойлау – танымдық әрекет, ол жалпыланған шындықты жанама бейнелендіру.","Ойлау - санаға кіретін ассоциацияның қарапайым тізбегі.","Ойлау – соцерцанияны өңдеу процесі.","Ойлау – сананың таза белсенді процесі.","Ойлау – бұл сезімдік тәжірибенің берілгендері."],"answer":0},
+            {"id":282,"q":"Зейіннің қай түрі күш жұмсауды қажет етпейді:","opts":["Ырықсыз зейін.","Ырықты зейін.","Үйреншікті зейін.","Зейіннің аумағы.","Зейіннің аударылуы."],"answer":0,"noteKind":"даулы","note":"Ырықсыз зейін арнайы ерік күшін қажет етпейді. Үйреншікті зейін де бастапқы күштен кейін күш жұмсамай сақталуы мүмкін."},
+            {"id":283,"q":"Санаға берілген анықтамалар ішінен дұрысын тап:","opts":["Сана-бұл ұйымдасқан материяның қасиеті.","Сана-бұл субъективті, сыртқы ортаның  тұлғалық моделі.","Сана-тұлғагың ішкі субъективті-психологиялық қасиеттері.","Сана-бұл индивидтің жинап, өңдеген тәжіриебесі.","Сана-бұл тәжірибемен келген мінез-құлық бағдарламасы."],"answer":0,"noteKind":"даулы","note":"Кілттегі нұсқа материалистік түсінікке сәйкес. «Ұйымдасқан материяның қасиеті» деген тіркес анықтаманы толық ашпайды."},
+            {"id":284,"q":"Бейне-бұл:","opts":["Объектінің басқа объектінің қатынастарын құрылымдық сипаттарын, белгілерін адекваттылықтың әртүрлі деңгейінде қайта жаңғырту қабілеттерін білдіретін материяның жалпы қасиеттері.","Бір адамның басқа адамдағы идеалды көрінісі.","Субъектінің әлеммен өмірлік қатынасы.","Рецепторларға тікелей әсер ету негізінде пайда болатын объективті әлем заттарының қасиеттерін сезу.","Жағдайдың белсенді бағытталуына оның зерттелуі мен  тәртіп жоспарына бағытталған субъект әрекетінің жиынтығы."],"answer":0,"noteKind":"жуық","note":"Сұрақ «бейне» туралы, ал бірінші нұсқа бейнелеу үдерісін сипаттайды. Берілгендердің ішінде осысы ғана ұғымға жақын."},
+            {"id":285,"q":"Павлов бойынша күшті, байсалды және қозғалмалы жүйке жүйесін сипаттайтын тип:","opts":["Сангвиник.","Флегматик.","Холерик.","Меланхолик.","Араласқан тип."],"answer":0},
+            {"id":286,"q":"Жеке бас құрылымының авторы (бірінші бағыттылық, екінші білім іскерлік дағды, жеке бастың типологиялық ерекшеліктері):","opts":["С. Л. Рубинштейн.","П. Я. Гальперин.","А. Р. Лурия.","А. Н. Леонтьев.","Л. С. Выготский."],"answer":0},
+            {"id":287,"q":"Жеке бастың барлық мінез-құлқын еліктеу немесе инстинктермен, ең алдымен жыныстық еліктеумен шарттастыратын ілімнің авторы:","opts":[" Фрейд","Холл.","Бюлер.","Кречмер.","Маслоу."],"answer":0},
+            {"id":288,"q":"Көзқарастарымен, принциптерімен сәйкес келуге әсер ететін жеке бас мотивтер системасы-бұл:","opts":["Сенім.","Әдет.","Бағыт беру.","Белсенділік.","Қызығушылығы."],"answer":0},
+            {"id":289,"q":"Адамның өзіне қажетті жағдайдағы объектілері құрайтын оның белсенді әрекетінің қайнар көзі:","opts":["Қажеттілік.","Мақсат.","Міндет.","Мотивтер.","Әсер."],"answer":0},
+            {"id":290,"q":"Жеке тұлға дамуының динамикасына бағдарланған, тұрақты қалаулар мен мотивтер жүйесі:","opts":["Бағыттылық.","Мінез - құлық.","Қабілеттер.","Темперамент.","Мотивация."],"answer":0},
+            {"id":291,"q":"Өмір дамуының ең жоғарғы деңгейінің көрінісі,қоғамдық еңбек барысының жемісі әрі табиғат пен әлеуметтік болмыс тұтастығын андататын тіршілік иесі:","opts":["Адам.","Тұлға.","Жеке адам.","Индивид.","Түр."],"answer":0},
+            {"id":292,"q":"Еріктің күшіне орай сипатталаған сапалар:","opts":["Тоқтамға келгіштік, өзін -өзі меңгере алуы, батылдық.","Мүдде, белсенділік, тәртіптілік.","Тоқтамға келгіштік, өзін өзі меңгере алмауы.","Батылдық, қорқақтық, өзімшілдік.","Тәртіптілік, белсенділік, жинақылық."],"answer":0},
+            {"id":293,"q":"Темперамент туралы теориялар қай ғасырдың аяғынан бастап кең өріс ала түсті:","opts":["19ғ.","20ғ.","21ғ.","17ғ.","18ғ."],"answer":0,"noteKind":"даулы","note":"Қай теориялар немесе қандай еңбектер туралы айтылғаны көрсетілмеген. XIX ғасыр — оқу кілтіндегі жуық бағдар, нақты басталу күні емес."},
+            {"id":294,"q":"Адамның белгілі бір әрекетпен айналысуға бет бұрысы оған көңіл аууы, оянып келе жатқан қабілетінің алғашқы белгісі:","opts":["Бейімділік.","Талант.","Дарындылық.","Данышпандық.","Шабыт."],"answer":0},
+            {"id":295,"q":"Ес мәселесін қарастырған ғалымдар:","opts":["А. А. Смирнов, П. И. Зинченко.","Л. С. Выготский, А. Г. Шмелова.","Р. С. Немов, М. В. Гамезо.","М. В. Гамезо, П. И. Зинченко.","А. А. Смирнов, А. Г. Шмелова."],"answer":0},
+            {"id":296,"q":"Басқа адамның жан дүниесін түйсіну – бұл:","opts":["Эмпатия.","Апатия.","Аффект.","Афазия.","Түсіну."],"answer":0},
+            {"id":297,"q":"Күрделі эмоциялар:","opts":[" Көңіл күй, аффект, құмарлық.","Афазия, көңіл күй, шаттану.","Шаттану, енжарлық, құмарлық.","Құмарлық, апатия, эффект.","Эффект, көңіл күй, депрессия."],"answer":0},
+            {"id":298,"q":"Сөйлеу функциялары:","opts":["Коммуникативті, экспрессивті, сигналды.","Вербальды, экспрессивті, сигалды.","Коммуникативті, перцептивтік, сигналды.","Перциптивтік, интерактивті, сезгіштік.","Интерактивті, сезгіштік, коммуникативті."],"answer":0},
+            {"id":299,"q":"Сезімінің физиологиялық негізі:","opts":["Ми қыртысының қызметі.","Анализатор.","Сигнал.","Жүйке қызметі.","Мишық."],"answer":0},
+            {"id":300,"q":"Ассоциация ілімін шартты рефлекс теориясымен дәлелдеген ғалым: ","opts":["И. П. Павлов.","Р. С. Немов.","А. Темірбеков.","М. В. Гамезо.","Л. С. Выготский."],"answer":0},
+            {"id":301,"q":"Мағынасыз материалды есте сақтаудағы заңдылықтарды іздеудегі талпыныстарды кімнің есімен байланысты:","opts":["Г. Эббингауз.","П. Я. Гальперин.","Н. И. Итбаев.","Р. С. Немов.","В. В. Богословский."],"answer":0},
+            {"id":302,"q":"Материалистік ілім материя мен болмыстың өмір сүруінің екі түрлі формасы бар деп санайды:","opts":["Кеңістік пен уақыт.","Кеңістік, құбылыс.","Бейне, уақыт.","Уақыт, контур.","Фигура, кеңістік."],"answer":0},
+            {"id":303,"q":"Материяның өмір сүруінің объективті шындық формасы:","opts":["Уақыт.","Кеңістік.","Фон.","Фигура.","Сапа."],"answer":0,"noteKind":"даулы","note":"Бұл тұжырым уақытқа да, кеңістікке де қатысты. Бір жауаптық кілтте «Уақыт» алынды."},
+            {"id":304,"q":"Адамның табиғат, қоғамдық өмір туралы білімдерінің жүйесі:","opts":["Дүниетаным .","Кеңістік.","Уақыт.","Таным.","Сапа."],"answer":0},
+            {"id":305,"q":"Адам іс-әрекетінің түрлері:","opts":["Ойын, оқу, еңбек.","Еңбек, уақыт, дағды.","Оқу, таным, тәрбие.","Оқу, ойын, тәжірбиие.","Ойын, құжат,еңбек."],"answer":0},
+            {"id":306,"q":"Адам миымен психикасының байланысы:","opts":["Адам бас миының зақымдануы, адам психикалық іс-әрекетінің бұзылуына әкеледі.","Психикалық әрекет рефлекторлы жетілдіріледі.","Психикалық әрекет қоршаған орта және ми қызметіне байлынысты.","Мінез-құлық бірініші және екінші сигнал системаларымен реттеледі.","Адам мінез-құлқының күрделілігі оның миының көлеміне тәуелді."],"answer":0},
+            {"id":307,"q":"Зерттеушілермен тікелей қатынаста болу мүмкіндігімен бірге, зерттеуді өткізудің мақсатын оның барысы бойында сақтап, алған жауаптарға сәйкес сұрақтар түрін өзгертуге болатын ерекшеліктер қандай ғылыми әдіске тән:","opts":["Әңгіме.","Интервью.","Жабық анкета.","Ашық анкета.","Тестер."],"answer":0,"noteKind":"даулы","note":"Сұрақтарды өзгерту әңгімеге де, еркін немесе жартылай құрылымдалған интервьюге де тән."},
+            {"id":308,"q":"Амнезия-бұл:","opts":["Өткен нәрселердің естен шығып кетуі.","Психикалық процесс.","Шарты рефлекс.","Психикалық іс-әрекет.","Есте сақтау."],"answer":0},
+            {"id":309,"q":"Төмендегі көрсетілгендердің қайсысы,естің түріне  жатпайды:","opts":["Интуитивті ес.","Қозғалыс есі.","Бейнелі ес.","Эмоционалды ес.","Сөздік – логикалық ес."],"answer":0},
+            {"id":310,"q":"Шектеусіз уақытқа созылатын материалды сақтауға негізделген ес түрі:","opts":["Ұзақ мерзімді.","Қысқа мерзімді.","Оперативтік.","Механикалық.","Эйдетикалық."],"answer":0},
+            {"id":311,"q":"Өз-өзіне бағытталған сөйлеудің түрі:","opts":["Эгоцентрикалық.","Ауызша.","Жазбаша.","Ішкі.","Коммуникативтік."],"answer":0,"noteKind":"даулы","note":"Дауыстап өзіне сөйлесе — эгоцентрикалық сөйлеу; іштей болса — ішкі сөйлеу. Сұрақ мұны ажыратпайды."},
+            {"id":312,"q":"Еріктік амалға кірмейтін процесс:","opts":["Ақпарат алмасу.","Ынтаның пайда болуы.","Мақсат қою.","Шешім қабылдау.","Орындау."],"answer":0},
+            {"id":313,"q":"Басқа адамдарға қарым-қатынасын білдіретін мінез тұрпаты:","opts":["Адамгершілік.","Өркөкіректік.","Эгоистілік.","Жалқаулық.","Еңбексүйгіштік."],"answer":0,"noteKind":"даулы","note":"Адамгершілік, өркөкіректік және эгоистілік те адамдарға қатынаста көрінуі мүмкін. Сұрақта «жағымды» деген белгі жоқ; кілтке жағымды нұсқа алынды."},
+            {"id":314,"q":"Психология ғылымының дүниеге келген жері:","opts":["Ежелгі Греция.","Англия.","Франция.","Египет.","Ежелгі Рим."],"answer":0,"noteKind":"даулы","note":"Ежелгі Грекия — Еуропадағы психологиялық ойдың антикалық бастауына сәйкес нұсқа. Дербес эксперименттік психологияның бастауын әдетте XIX ғасырдағы Лейпцигпен байланыстырады."},
+            {"id":315,"q":"Күшті эмоциялардың қандай түрлері стресске әкеледі:","opts":["Ыза, қорқыныш, қуаныш.","Ыза.","Қорқыныш.","Қуаныш.","Ыза мен қорқыныш."],"answer":0},
+            {"id":316,"q":"Шығармашылық ойлаудың негізгі сипаттамасы:","opts":["Субъективті жаңа  өнімді және  таным іс-әрекетінің жаңа түзілісін көру.","Өту жылдамдылығы және  төмен саналылық.","Нақты көрінетін этаптардың болмауы.","Мақсатты қою.","Логикалық конструкцияларды қолдану."],"answer":0},
+            {"id":317,"q":"Адамның бұрынғы тәжірибесін есте қалдыру, сақтау және жанғырту - бұл…","opts":["Ес.","Қиял.","Ойлау.","Темперамент.","Қабілеттіліктер."],"answer":0},
+            {"id":318,"q":"Балалардың үлкендермен араларындағы қатынасты ерекше формада жаңғырту:","opts":["Ойын.","Еңбек.","Заттық.","Негізгі.","Танымдық."],"answer":0},
+            {"id":319,"q":"Субъектінің бір уақытта бірнеше тәуелсіз айнымалыларға зейінді бағыттау және шоғырландыру:","opts":["Бөлінуі.","Концентрация.","Тұрақтылық.","Таңдағыштық.","Зейін көлемі."],"answer":0},
+            {"id":320,"q":"Жан мәңгілік нәрсе ол өлмейді, өшпейді -  деп қорытынды жасаған ғалым:","opts":["Платон.","Аристотель.","Сократ.","Павлов.","Гален."],"answer":0,"noteKind":"даулы","note":"Платонның «Федон» диалогында бұл уәждерді Сократ айтады. Сұрақ шығарма авторын меңзейді деп, Платон таңдалды."}
+        ];
+
+        // 8 Бөлімнің метадеректері
+        const BLOCKS_CONFIG = [
+            {"id":1,"title":"1-бөлім","rangeText":"1 – 40 сұрақтар","desc":"Түпнұсқа тест: №1–40","start":0,"end":40,"color":"from-blue-500 to-indigo-600"},
+            {"id":2,"title":"2-бөлім","rangeText":"41 – 80 сұрақтар","desc":"Түпнұсқа тест: №41–80","start":40,"end":80,"color":"from-indigo-500 to-purple-600"},
+            {"id":3,"title":"3-бөлім","rangeText":"81 – 120 сұрақтар","desc":"Түпнұсқа тест: №81–120","start":80,"end":120,"color":"from-purple-500 to-pink-600"},
+            {"id":4,"title":"4-бөлім","rangeText":"121 – 160 сұрақтар","desc":"Түпнұсқа тест: №121–160","start":120,"end":160,"color":"from-emerald-500 to-teal-600"},
+            {"id":5,"title":"5-бөлім","rangeText":"161 – 200 сұрақтар","desc":"Түпнұсқа тест: №161–200","start":160,"end":200,"color":"from-amber-500 to-orange-600"},
+            {"id":6,"title":"6-бөлім","rangeText":"201 – 240 сұрақтар","desc":"Түпнұсқа тест: №201–240","start":200,"end":240,"color":"from-blue-500 to-indigo-600"},
+            {"id":7,"title":"7-бөлім","rangeText":"241 – 280 сұрақтар","desc":"Түпнұсқа тест: №241–280","start":240,"end":280,"color":"from-indigo-500 to-purple-600"},
+            {"id":8,"title":"8-бөлім","rangeText":"281 – 320 сұрақтар","desc":"Түпнұсқа тест: №281–320","start":280,"end":320,"color":"from-purple-500 to-pink-600"}
+        ];
+
+        // ==========================================
+        // 2. ҚОСЫМША КҮЙІ (STATE) ЖӘНЕ LOCALSTORAGE
+        // ==========================================
+        let appState = {
+            quizMode: 'practice', // 'practice' | 'exam'
+            soundEnabled: true,
+            darkMode: false,
+            blockStats: {}, // { 1: { bestScore: 38, total: 40 }, ... }
+            bookmarks: [],  // [1, 14, 64...]
+            mistakes: []    // [2, 19...]
+        };
+
+        let activeQuiz = {
+            type: 'block', // 'block' | 'random40' | 'mistakes' | 'bookmarks' | 'all'
+            blockId: null,
+            title: '',
+            questions: [], // { id, q, shuffledOpts: [{text, isCorrect}], userAnswerIdx: null, hiddenIndices: [] }
+            currentIndex: 0,
+            streak: 0,
+            hintsLeft: 3,
+            startTime: null,
+            timerInterval: null,
+            secondsRemaining: 1800
+        };
+
+        // Деректерді жүктеу
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('psy_exact_320_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.error("LocalStorage оқу қатесі:", e);
+            }
+            applyTheme();
+            updateSoundIcon();
+        }
+
+        // Деректерді сақтау
+        function saveState() {
+            try {
+                localStorage.setItem('psy_exact_320_state_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.error("LocalStorage сақтау қатесі:", e);
+            }
+        }
+
+        // ==========================================
+        // 3. ДЫБЫС ЭФФЕКТІЛЕРІ (WEB AUDIO API)
+        // ==========================================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!appState.soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'finish') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.1);
+                    osc.frequency.setValueAtTime(659.25, now + 0.2);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            saveState();
+            updateSoundIcon();
+            showToast(appState.soundEnabled ? "🔊 Дыбыс қосылды" : "🔇 Дыбыс өшірілді");
+        }
+
+        function updateSoundIcon() {
+            const icon = document.getElementById('sound-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', appState.soundEnabled ? 'volume-2' : 'volume-x');
+                lucide.createIcons();
+            }
+        }
+
+        // ==========================================
+        // 4. ТАҚЫРЫП (DARK/LIGHT) ЖӘНЕ КОДТЫ КӨШІРУ
+        // ==========================================
+        function toggleTheme() {
+            appState.darkMode = !appState.darkMode;
+            saveState();
+            applyTheme();
+        }
+
+        function applyTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (appState.darkMode) {
+                html.classList.add('dark');
+                if (icon) icon.setAttribute('data-lucide', 'sun');
+            } else {
+                html.classList.remove('dark');
+                if (icon) icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. ДАШБОРД ЖӘНЕ НАВИГАЦИЯ
+        // ==========================================
+        function switchView(viewId) {
+            ['view-dashboard', 'view-quiz', 'view-results', 'view-reference'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function goHome() {
+            clearInterval(activeQuiz.timerInterval);
+            renderDashboard();
+            switchView('view-dashboard');
+        }
+
+        function setQuizMode(mode) {
+            appState.quizMode = mode;
+            saveState();
+            const pBtn = document.getElementById('mode-practice-btn');
+            const eBtn = document.getElementById('mode-exam-btn');
+
+            if (mode === 'practice') {
+                pBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm";
+                eBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            } else {
+                eBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm";
+                pBtn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            }
+        }
+
+        function renderDashboard() {
+            setQuizMode(appState.quizMode);
+
+            // 5 Блокты генерациялау
+            const grid = document.getElementById('blocks-grid');
+            grid.innerHTML = '';
+
+            let totalBestCorrect = 0;
+
+            BLOCKS_CONFIG.forEach(block => {
+                const totalInBlock = block.end - block.start;
+                const stat = appState.blockStats[block.id] || { bestScore: 0 };
+                const percent = Math.round((stat.bestScore / totalInBlock) * 100);
+                totalBestCorrect += stat.bestScore;
+
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r ${block.color} shadow-sm">
+                                ${block.title}
+                            </span>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">
+                                ${block.rangeText}
+                            </span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-snug">
+                            ${block.desc}
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-400">Үздік нәтиже:</span>
+                                <span class="text-indigo-600 dark:text-indigo-400">${stat.bestScore} / ${totalInBlock} (${percent}%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r ${block.color} rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="startBlockQuiz(${block.id})" class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-slate-900 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-white transition flex items-center justify-center gap-2 active:scale-98">
+                            <span>Тестті бастау</span>
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Жалпы статистиканы жаңарту
+            const overallExact = (totalBestCorrect / RAW_QUESTIONS.length) * 100;
+            const overallPct = overallExact < 100 && overallExact >= 99.5 ? +overallExact.toFixed(1) : Math.round(overallExact);
+            document.getElementById('stat-overall-progress').textContent = `${overallPct}%`;
+            document.getElementById('stat-bookmarks-count').textContent = appState.bookmarks.length;
+            document.getElementById('stat-mistakes-count').textContent = appState.mistakes.length;
+
+            document.getElementById('badge-mistakes').textContent = `${appState.mistakes.length} сұрақ`;
+            document.getElementById('badge-bookmarks').textContent = `${appState.bookmarks.length} сұрақ`;
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 6. ТЕСТТІ БАСТАУ ЖӘНЕ НҰСҚАЛАРДЫ АРАЛАСТЫРУ
+        // ==========================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Сұрақтарды жұмыс кілтімен дайындау және варианттарды араластыру
+        function escapeQuizText(value) {
+            return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function noteMarkup(q) {
+            if (!q.note) return '';
+            const label = q.noteKind === 'жуық' ? 'Дәл жауап жоқ немесе нұсқа толық емес'
+                : q.noteKind === 'даулы' ? 'Даулы сұрақ' : 'Мәтінде қате бар';
+            return `<p class="mt-2 text-xs text-amber-700 dark:text-amber-300"><strong>⚠ ${label}:</strong> ${escapeQuizText(q.note)}</p>`;
+        }
+
+        function prepareQuizQuestions(rawList) {
+            return rawList.map(item => {
+                const mappedOpts = item.opts.map((optText, idx) => ({
+                    text: optText,
+                    isCorrect: idx === item.answer
+                }));
+                return {
+                    id: item.id,
+                    q: item.q,
+                    note: item.note,
+                    noteKind: item.noteKind,
+                    shuffledOpts: shuffleArray(mappedOpts),
+                    userAnswerIdx: null,
+                    hiddenIndices: []
+                };
+            });
+        }
+
+        function startBlockQuiz(blockId) {
+            const block = BLOCKS_CONFIG.find(b => b.id === blockId);
+            if (!block) return;
+            const slice = RAW_QUESTIONS.slice(block.start, block.end);
+            initQuizSession('block', blockId, `${block.title} (${block.rangeText})`, slice);
+        }
+
+        function startSpecialQuiz(type) {
+            if (type === 'all') {
+                initQuizSession('all', null, `Барлық ${RAW_QUESTIONS.length} сұрақ`, RAW_QUESTIONS);
+            } else if (type === 'random40') {
+                const randomSlice = shuffleArray(RAW_QUESTIONS).slice(0, 40);
+                initQuizSession('random40', null, "Кездейсоқ 40 сұрақ (Сынақ)", randomSlice);
+            } else if (type === 'mistakes') {
+                if (appState.mistakes.length === 0) {
+                    showToast("🎉 Сізде әзірге қате сұрақтар жоқ!", "success");
+                    return;
+                }
+                const list = RAW_QUESTIONS.filter(q => appState.mistakes.includes(q.id));
+                initQuizSession('mistakes', null, `Қатемен жұмыс (${list.length} сұрақ)`, list);
+            } else if (type === 'bookmarks') {
+                if (appState.bookmarks.length === 0) {
+                    showToast("⭐ Таңдаулы сұрақтар тізімі бос. Тест кезінде жұлдызшаны басып сақтаңыз!", "info");
+                    return;
+                }
+                const list = RAW_QUESTIONS.filter(q => appState.bookmarks.includes(q.id));
+                initQuizSession('bookmarks', null, `Таңдаулы сұрақтар (${list.length} сұрақ)`, list);
+            }
+        }
+
+        function initQuizSession(type, blockId, title, rawList) {
+            clearInterval(activeQuiz.timerInterval);
+
+            activeQuiz = {
+                type,
+                blockId,
+                title,
+                questions: prepareQuizQuestions(rawList),
+                currentIndex: 0,
+                streak: 0,
+                hintsLeft: 3,
+                startTime: Date.now(),
+                timerInterval: null,
+                secondsRemaining: 30 * 60 // 30 минут
+            };
+
+            document.getElementById('quiz-title-label').textContent = title;
+            document.getElementById('count-5050').textContent = activeQuiz.hintsLeft;
+            document.getElementById('btn-5050').disabled = false;
+            document.getElementById('streak-badge').classList.add('hidden');
+
+            // Емтихан режимінде таймерді қосу
+            const timerBadge = document.getElementById('timer-badge');
+            if (appState.quizMode === 'exam') {
+                timerBadge.classList.remove('hidden');
+                timerBadge.classList.add('flex');
+                updateTimerDisplay();
+                activeQuiz.timerInterval = setInterval(() => {
+                    activeQuiz.secondsRemaining--;
+                    updateTimerDisplay();
+                    if (activeQuiz.secondsRemaining <= 0) {
+                        clearInterval(activeQuiz.timerInterval);
+                        showToast("⏰ Уақыт аяқталды!", "error");
+                        finishQuiz();
+                    }
+                }, 1000);
+            } else {
+                timerBadge.classList.add('hidden');
+                timerBadge.classList.remove('flex');
+            }
+
+            switchView('view-quiz');
+            renderCurrentQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(activeQuiz.secondsRemaining / 60);
+            const secs = activeQuiz.secondsRemaining % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // ==========================================
+        // 7. СҰРАҚТЫ КӨРСЕТУ ЖӘНЕ ЖАУАП БЕРУ
+        // ==========================================
+        function renderCurrentQuestion() {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            const total = activeQuiz.questions.length;
+            const idx = activeQuiz.currentIndex;
+
+            // Прогресс
+            document.getElementById('quiz-progress-text').textContent = `${idx + 1} / ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+            // Сұрақ мәтіні
+            document.getElementById('question-original-id').textContent = `Базадағы №${qObj.id}${qObj.note ? ' • ⚠ Ескертпе бар' : ''}`;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // Таңдаулы белгісі
+            const isBookmarked = appState.bookmarks.includes(qObj.id);
+            const bBtn = document.getElementById('bookmark-btn');
+            const bIcon = document.getElementById('bookmark-icon');
+            if (isBookmarked) {
+                bBtn.classList.add('text-amber-500', 'bg-amber-100', 'dark:bg-amber-950');
+                bBtn.classList.remove('text-slate-400');
+                bIcon.setAttribute('fill', 'currentColor');
+            } else {
+                bBtn.classList.remove('text-amber-500', 'bg-amber-100', 'dark:bg-amber-950');
+                bBtn.classList.add('text-slate-400');
+                bIcon.setAttribute('fill', 'none');
+            }
+
+            // Нұсқаларды салу
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const isAnswered = qObj.userAnswerIdx !== null;
+
+            qObj.shuffledOpts.forEach((opt, optIdx) => {
+                const isHidden = qObj.hiddenIndices.includes(optIdx);
+                const btn = document.createElement('button');
+                btn.disabled = isHidden || (appState.quizMode === 'practice' && isAnswered);
+
+                let baseClasses = "w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 font-medium text-sm sm:text-base ";
+
+                if (isHidden) {
+                    baseClasses += "opacity-25 border-slate-200 dark:border-slate-800 cursor-not-allowed line-through";
+                } else if (appState.quizMode === 'practice' && isAnswered) {
+                    if (opt.isCorrect) {
+                        baseClasses += "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 shadow-sm";
+                    } else if (qObj.userAnswerIdx === optIdx && !opt.isCorrect) {
+                        baseClasses += "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
+                    } else {
+                        baseClasses += "border-slate-200/70 dark:border-slate-800 opacity-60";
+                    }
+                } else if (appState.quizMode === 'exam' && qObj.userAnswerIdx === optIdx) {
+                    baseClasses += "border-indigo-600 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-900 dark:text-indigo-200 shadow-sm";
+                } else {
+                    baseClasses += "border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/60 active:scale-[0.99]";
+                }
+
+                btn.className = baseClasses;
+                btn.onclick = () => selectOption(optIdx);
+
+                let badgeStyle = "w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ";
+                if (appState.quizMode === 'practice' && isAnswered && opt.isCorrect) {
+                    badgeStyle += "bg-emerald-500 text-white";
+                } else if (appState.quizMode === 'practice' && isAnswered && qObj.userAnswerIdx === optIdx) {
+                    badgeStyle += "bg-rose-500 text-white";
+                } else if (appState.quizMode === 'exam' && qObj.userAnswerIdx === optIdx) {
+                    badgeStyle += "bg-indigo-600 text-white";
+                } else {
+                    badgeStyle += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+                }
+
+                btn.innerHTML = `
+                    <span class="${badgeStyle}">${letters[optIdx] || optIdx + 1}</span>
+                    <span class="flex-1">${escapeQuizText(opt.text)}</span>
+                    ${(appState.quizMode === 'practice' && isAnswered && opt.isCorrect) ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>' : ''}
+                    ${(appState.quizMode === 'practice' && isAnswered && qObj.userAnswerIdx === optIdx && !opt.isCorrect) ? '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>' : ''}
+                `;
+                optsContainer.appendChild(btn);
+            });
+
+            if (appState.quizMode === 'practice' && isAnswered && qObj.note) {
+                optsContainer.insertAdjacentHTML('beforeend', noteMarkup(qObj));
+            }
+
+            // Батырмалар күйі
+            document.getElementById('prev-q-btn').disabled = idx === 0;
+            const nextText = document.getElementById('next-q-text');
+            nextText.textContent = (idx === total - 1) ? "Аяқтау" : "Келесі";
+
+            // 50/50 батырмасы
+            document.getElementById('btn-5050').disabled =
+                activeQuiz.hintsLeft <= 0 ||
+                qObj.hiddenIndices.length > 0 ||
+                (appState.quizMode === 'practice' && isAnswered);
+
+            renderQuestionDots();
+            lucide.createIcons();
+        }
+
+        function selectOption(optIdx) {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            if (appState.quizMode === 'practice' && qObj.userAnswerIdx !== null) return;
+
+            qObj.userAnswerIdx = optIdx;
+            const chosenOpt = qObj.shuffledOpts[optIdx];
+
+            if (appState.quizMode === 'practice') {
+                if (chosenOpt.isCorrect) {
+                    playSound('correct');
+                    activeQuiz.streak++;
+                    // Қателер тізімінен өшіру (егер дұрыс тапса)
+                    appState.mistakes = appState.mistakes.filter(id => id !== qObj.id);
+                } else {
+                    playSound('wrong');
+                    activeQuiz.streak = 0;
+                    // Қателер тізіміне қосу
+                    if (!appState.mistakes.includes(qObj.id)) {
+                        appState.mistakes.push(qObj.id);
+                    }
+                }
+                saveState();
+                updateStreakBadge();
+            } else {
+                // Емтихан режимінде жай ғана дыбыс
+                playSound('correct');
+            }
+
+            renderCurrentQuestion();
+        }
+
+        function updateStreakBadge() {
+            const badge = document.getElementById('streak-badge');
+            const countEl = document.getElementById('streak-count');
+            if (activeQuiz.streak >= 2) {
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                countEl.textContent = activeQuiz.streak;
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        // 50/50 Көмек функциясы
+        function useFiftyFifty() {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            if (activeQuiz.hintsLeft <= 0 || qObj.hiddenIndices.length > 0) return;
+
+            const wrongIndices = qObj.shuffledOpts
+                .map((o, idx) => (!o.isCorrect ? idx : -1))
+                .filter(idx => idx !== -1);
+
+            const toHide = shuffleArray(wrongIndices).slice(0, 2);
+            qObj.hiddenIndices = toHide;
+            activeQuiz.hintsLeft--;
+            document.getElementById('count-5050').textContent = activeQuiz.hintsLeft;
+
+            renderCurrentQuestion();
+            showToast("✨ 50/50 көмегі қолданылды! 2 қате нұсқа алынды.");
+        }
+
+        function toggleCurrentBookmark() {
+            const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+            const idx = appState.bookmarks.indexOf(qObj.id);
+            if (idx === -1) {
+                appState.bookmarks.push(qObj.id);
+                showToast("⭐ Сұрақ таңдаулыларға сақталды");
+            } else {
+                appState.bookmarks.splice(idx, 1);
+                showToast("Таңдаулылардан алынды");
+            }
+            saveState();
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (activeQuiz.currentIndex > 0) {
+                activeQuiz.currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (activeQuiz.currentIndex < activeQuiz.questions.length - 1) {
+                activeQuiz.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function renderQuestionDots() {
+            const container = document.getElementById('question-dots');
+            container.innerHTML = '';
+
+            activeQuiz.questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+
+                let cls = "w-7 h-7 rounded-lg text-[11px] font-bold transition ";
+                if (idx === activeQuiz.currentIndex) {
+                    cls += "ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900 ";
+                }
+
+                if (q.userAnswerIdx !== null) {
+                    if (appState.quizMode === 'practice') {
+                        const isOk = q.shuffledOpts[q.userAnswerIdx].isCorrect;
+                        cls += isOk
+                            ? "bg-emerald-500 text-white"
+                            : "bg-rose-500 text-white";
+                    } else {
+                        cls += "bg-indigo-600 text-white";
+                    }
+                } else {
+                    cls += "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700";
+                }
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    activeQuiz.currentIndex = idx;
+                    renderCurrentQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // 8. ТЕСТТІ АЯҚТАУ ЖӘНЕ НӘТИЖЕ ЭКРАНЫ
+        // ==========================================
+        function finishQuiz() {
+            clearInterval(activeQuiz.timerInterval);
+            playSound('finish');
+
+            let correctCount = 0;
+            activeQuiz.questions.forEach(q => {
+                if (q.userAnswerIdx !== null && q.shuffledOpts[q.userAnswerIdx].isCorrect) {
+                    correctCount++;
+                } else {
+                    // Емтихан режиміндегі қателерді де сақтау
+                    if (!appState.mistakes.includes(q.id)) {
+                        appState.mistakes.push(q.id);
+                    }
+                }
+                // Емтихан режимінде дұрыс тапса қателерден өшіру
+                if (q.userAnswerIdx !== null && q.shuffledOpts[q.userAnswerIdx].isCorrect) {
+                    appState.mistakes = appState.mistakes.filter(id => id !== q.id);
+                }
+            });
+
+            const total = activeQuiz.questions.length;
+            const exactPercent = (correctCount / total) * 100;
+            const percent = exactPercent < 100 && exactPercent >= 99.5 ? +exactPercent.toFixed(1) : Math.round(exactPercent);
+
+            // Егер негізгі блок болса, ең үздік нәтижені жаңарту
+            if (activeQuiz.type === 'block' && activeQuiz.blockId) {
+                const prevBest = (appState.blockStats[activeQuiz.blockId]?.bestScore) || 0;
+                if (correctCount > prevBest) {
+                    appState.blockStats[activeQuiz.blockId] = { bestScore: correctCount, total };
+                }
+            }
+            saveState();
+
+            // Уақытты есептеу
+            const elapsedSec = Math.floor((Date.now() - activeQuiz.startTime) / 1000);
+            const mins = Math.floor(elapsedSec / 60);
+            const secs = elapsedSec % 60;
+            const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            // Баға есептеу
+            let grade = 'F';
+            let icon = '📚';
+            let title = 'Тағы дайындалу керек!';
+            if (percent >= 90) { grade = 'A'; icon = '🏆'; title = 'Керемет нәтиже!'; }
+            else if (percent >= 75) { grade = 'B'; icon = '🎉'; title = 'Жақсы көрсеткіш!'; }
+            else if (percent >= 50) { grade = 'C'; icon = '👍'; title = 'Жаман емес!'; }
+
+            document.getElementById('result-badge-icon').textContent = icon;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-subtitle').textContent = `${activeQuiz.title} бойынша қорытынды`;
+            document.getElementById('res-score').textContent = `${correctCount} / ${total}`;
+            document.getElementById('res-percent').textContent = `${percent}%`;
+            document.getElementById('res-grade').textContent = grade;
+            document.getElementById('res-time').textContent = timeStr;
+
+            const mistakesBtn = document.getElementById('res-mistakes-btn');
+            if (appState.mistakes.length > 0) {
+                mistakesBtn.classList.remove('hidden');
+            } else {
+                mistakesBtn.classList.add('hidden');
+            }
+
+            // Конфетти (75%+ болса)
+            if (percent >= 75 && typeof confetti === 'function') {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            }
+
+            renderReviewList('all');
+            switchView('view-results');
+        }
+
+        function renderReviewList(filter) {
+            const listEl = document.getElementById('review-list');
+            listEl.innerHTML = '';
+
+            activeQuiz.questions.forEach((q, idx) => {
+                const isCorrect = q.userAnswerIdx !== null && q.shuffledOpts[q.userAnswerIdx].isCorrect;
+                if (filter === 'wrong' && isCorrect) return;
+
+                const correctOpt = q.shuffledOpts.find(o => o.isCorrect);
+                const userOpt = q.userAnswerIdx !== null ? q.shuffledOpts[q.userAnswerIdx] : null;
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20'}`;
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                            #${idx + 1} (Базада №${q.id}) • ${isCorrect ? 'Дұрыс' : 'Қате'}
+                        </span>
+                    </div>
+                    <p class="text-sm font-bold mb-2">${escapeQuizText(q.q)}</p>
+                    <div class="text-xs space-y-1">
+                        ${!isCorrect ? `<p class="text-rose-600 dark:text-rose-400"><strong>Сіздің жауабыңыз:</strong> ${userOpt ? escapeQuizText(userOpt.text) : 'Жауап берілмеді'}</p>` : ''}
+                        <p class="text-emerald-700 dark:text-emerald-400"><strong>${q.note ? 'Кілттегі жауап:' : 'Дұрыс жауап:'}</strong> ${escapeQuizText(correctOpt.text)}</p>
+                        ${noteMarkup(q)}
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function filterReview(type) {
+            renderReviewList(type);
+        }
+
+        function retryCurrentQuiz() {
+            if (activeQuiz.type === 'block') startBlockQuiz(activeQuiz.blockId);
+            else startSpecialQuiz(activeQuiz.type);
+        }
+
+        // ==========================================
+        // 9. ШПАРГАЛКА / АНЫҚТАМАЛЫҚ
+        // ==========================================
+        function openReferenceView() {
+            document.getElementById('ref-search-input').value = '';
+            document.getElementById('ref-block-filter').value = 'all';
+            renderReferenceList();
+            switchView('view-reference');
+        }
+
+        function renderReferenceList() {
+            const query = document.getElementById('ref-search-input').value.toLowerCase().trim();
+            const blockFilter = document.getElementById('ref-block-filter').value;
+            const container = document.getElementById('reference-list');
+            container.innerHTML = '';
+
+            let filtered = RAW_QUESTIONS;
+
+            if (blockFilter === 'noted') {
+                filtered = filtered.filter(q => q.note);
+            } else if (blockFilter !== 'all') {
+                const b = BLOCKS_CONFIG.find(x => x.id === Number(blockFilter));
+                if (b) filtered = filtered.slice(b.start, b.end);
+            }
+
+            if (query) {
+                filtered = filtered.filter(item =>
+                    item.q.toLowerCase().includes(query) ||
+                    item.opts[item.answer].toLowerCase().includes(query) ||
+                    String(item.id) === query
+                );
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Сұраныс бойынша ештеңе табылмады</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-2";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">№${item.id}</span>
+                    </div>
+                    <p class="text-sm font-bold leading-snug">${escapeQuizText(item.q)}</p>
+                    <div class="pt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                        <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
+                        <span>${item.note ? 'Кілт: ' : ''}${escapeQuizText(item.opts[item.answer])}</span>
+                    </div>
+                `;
+                if (item.note) card.insertAdjacentHTML('beforeend',noteMarkup(item));
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 10. МОДАЛЬДЫ ТЕРЕЗЕ ЖӘНЕ TOAST ХАБАРЛАМАЛАР
+        // ==========================================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "pointer-events-auto px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl border border-slate-700 dark:border-slate-200 transform transition-all duration-300 translate-y-2 opacity-0";
+            toast.textContent = msg;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openModal(title, message, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.onclick = () => {
+                closeModal();
+                onConfirm();
+            };
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmExitQuiz() {
+            openModal(
+                "Тесттен шығу",
+                "Тестті аяқтамай басты бетке қайтқыңыз келе ме? Ағымдағы прогресс сақталмайды.",
+                () => goHome()
+            );
+        }
+
+        function resetProgressConfirm() {
+            openModal(
+                "Статистиканы нөлдеу",
+                "Барлық бөлімдердегі ұпайлар, таңдаулылар және қателер тарихы өшіріледі. Жалғастырасыз ба?",
+                () => {
+                    appState.blockStats = {};
+                    appState.bookmarks = [];
+                    appState.mistakes = [];
+                    saveState();
+                    renderDashboard();
+                    showToast("🗑️ Статистика толығымен тазартылды");
+                }
+            );
+        }
+
+        // Бастапқы іске қосу
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>
