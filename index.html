@@ -1074,6 +1074,19 @@
             return `<p class="mt-2 text-xs text-amber-700 dark:text-amber-300"><strong>⚠ ${label}:</strong> ${escapeQuizText(q.note)}</p>`;
         }
 
+        const answerPairsById = new Map(RAW_QUESTIONS.filter(q => q.answer !== 0).map(q => [q.id, q]));
+
+        function answerPairFeedback(id) {
+            const item = answerPairsById.get(id);
+            if (!item) return '';
+            return `<div class="mt-2 space-y-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 p-3 text-xs leading-relaxed text-indigo-900 dark:text-indigo-200">
+                <p class="font-bold">Екі жауапты салыстыру</p>
+                <p><strong>Word-тағы A:</strong> ${escapeQuizText(item.opts[0])}</p>
+                <p><strong>Жаттығу кілті${item.noteKind === 'жуық' ? ' (ең жақын нұсқа)' : ''}:</strong> ${escapeQuizText(item.opts[item.answer])}</p>
+                <p>Ұпай жаттығу кілті бойынша есептеледі.</p>
+            </div>`;
+        }
+
         function prepareQuizQuestions(rawList) {
             return rawList.map(item => {
                 const mappedOpts = item.opts.map((optText, idx) => ({
@@ -1256,8 +1269,11 @@
                 optsContainer.appendChild(btn);
             });
 
-            if (appState.quizMode === 'practice' && isAnswered && qObj.note) {
-                optsContainer.insertAdjacentHTML('beforeend', noteMarkup(qObj));
+            if (appState.quizMode === 'practice' && isAnswered) {
+                if (answerPairsById.has(qObj.id)) {
+                    optsContainer.insertAdjacentHTML('beforeend', answerPairFeedback(qObj.id));
+                }
+                if (qObj.note) optsContainer.insertAdjacentHTML('beforeend', noteMarkup(qObj));
             }
 
             // Батырмалар күйі
@@ -1499,6 +1515,7 @@
                     <div class="text-xs space-y-1">
                         ${!isCorrect ? `<p class="text-rose-600 dark:text-rose-400"><strong>Сіздің жауабыңыз:</strong> ${userOpt ? escapeQuizText(userOpt.text) : 'Жауап берілмеді'}</p>` : ''}
                         <p class="text-emerald-700 dark:text-emerald-400"><strong>${q.note ? 'Кілттегі жауап:' : 'Дұрыс жауап:'}</strong> ${escapeQuizText(correctOpt.text)}</p>
+                        ${answerPairFeedback(q.id)}
                         ${noteMarkup(q)}
                     </div>
                 `;
